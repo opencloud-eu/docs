@@ -36,7 +36,7 @@ The following requirements are based on the ownCloud Desktop documentation and a
 | :------------------------------ | :------------------------------------------------------------------------------------------------------------- |
 | Windows (x64)                   | Windows 10 (version 1809 or later), Windows 11                                                                 |
 | macOS (Intel and Apple Silicon) | macOS 13 or later                                                                                              |
-| Linux (x86-64)                  | Latest two versions of supported distributions and the previous Ubuntu LTS release, where technically feasible |
+| Linux                          | Latest two versions of supported distributions and the previous Ubuntu LTS release, where technically feasible |
 
 #### Virtual Desktop Infrastructure (VDI)
 
@@ -44,9 +44,10 @@ The OpenCloud Desktop Client can be used in Virtual Desktop Infrastructure (VDI)
 
 - Windows Registry: Stores credentials and sidebar entries.
 - User configuration directory: Stores the Desktop Client configuration.
+- Local user data directory: Stores Desktop Client application data.
 - Synchronization directory: Contains locally synchronized files and folders.
 
-All three locations must either be preserved across sessions or completely cleared when a session is reset. Partially retained data may cause configuration or synchronization issues.
+All listed locations must either be preserved across sessions or completely cleared when a session is reset. Partially retained data may cause configuration or synchronization issues.
 
 :::caution
 
