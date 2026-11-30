@@ -1,10 +1,14 @@
 # Changelog
 
-## [3.63.1](https://github.com/opencloud-eu/docs/releases/tag/3.63.1) - 2026-11-30
+## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-11-30
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@openclouders
+@Heiko-Pohl, @openclouders
+
+### 👤 User Documentation
+
+- change the structure in user/files-and-folders [[#1407](https://github.com/opencloud-eu/docs/pull/1407)]
 
 ### 📦️ Build&Tools
 
