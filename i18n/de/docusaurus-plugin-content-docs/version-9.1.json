@@ -422,5 +422,13 @@
   "sidebar.dev.category.Viewer and editor apps": {
     "message": "Viewer- und Editor-Apps",
     "description": "The label for category 'Viewer and editor apps' in sidebar 'dev'"
+  },
+  "sidebar.user.category.Understanding Spaces": {
+    "message": "Spaces verstehen",
+    "description": "The label for category 'Understanding Spaces' in sidebar 'user'"
+  },
+  "sidebar.user.category.Manage Spaces": {
+    "message": "Spaces verwalten",
+    "description": "The label for category 'Manage Spaces' in sidebar 'user'"
   }
 }
