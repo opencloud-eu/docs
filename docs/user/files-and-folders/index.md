@@ -18,7 +18,7 @@ The guides are grouped by topic – from the basics to end-to-end encryption.
   Search, mark, tag, and link files and folders in OpenCloud.
 
 - [View and Edit](./view-and-edit/index.md)  
-  View photos and videos and edit Markdown and README files in OpenCloud.
+  View photos and videos and edit office documents, Markdown, and README files in OpenCloud.
 
 - [History and Activity](./history/index.md)  
   Review file versions and activities in OpenCloud.

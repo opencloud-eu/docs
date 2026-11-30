@@ -299,5 +299,14 @@ export const redirects = [
         to: '/docs/admin/configuration/integrations/thumbnailer',
         from: ['/docs/admin/configuration/thumbnailer'],
     },
+    // user/collabora moved to files-and-folders/view-and-edit
+    {
+        to: '/docs/next/user/files-and-folders/view-and-edit/collabora',
+        from: ['/docs/next/user/collabora'],
+    },
+    {
+        to: '/docs/user/files-and-folders/view-and-edit/collabora',
+        from: ['/docs/user/collabora'],
+    },
     // Add more redirects here as needed
 ];

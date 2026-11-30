@@ -1,6 +1,6 @@
 ---
 id: markdown-editor
-sidebar_position: 2
+sidebar_position: 3
 title: Markdown-Dateien bearbeiten
 description: Erfahren Sie, wie Sie Markdown-Dateien mit dem OpenCloud Tiptap-Editor bearbeiten.
 ---

@@ -1,14 +1,14 @@
 ---
-sidebar_position: 100
+sidebar_position: 2
 id: collabora
-title: Collabora in OpenCloud
-description: Collabora in OpenCloud
+title: 'Edit Office Documents with Collabora'
+description: 'Create and edit office documents in the browser with Collabora Online'
 draft: false
 ---
 
-# Collabora Online in OpenCloud
+# Edit Office Documents with Collabora
 
-Collabora Online allows you to to create / edit documents (text, spreadsheets, presentations) directly in your browser without any additional software.  
+Collabora Online allows you to create / edit documents (text, spreadsheets, presentations) directly in your browser without any additional software.  
 The integration with OpenCloud provides seamless access to your files and enables real-time collaboration.
 
 ## Features in OpenCloud

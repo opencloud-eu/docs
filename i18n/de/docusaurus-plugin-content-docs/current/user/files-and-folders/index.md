@@ -18,7 +18,7 @@ Die Anleitungen sind nach Themen gruppiert – von den Grundlagen bis zur Ende-z
   Dateien und Ordner in OpenCloud suchen, markieren, verschlagworten und verknüpfen.
 
 - [Ansehen und Bearbeiten](./view-and-edit/index.md)  
-  Fotos und Videos ansehen sowie Markdown- und README-Dateien in OpenCloud bearbeiten.
+  Fotos und Videos ansehen sowie Office-Dokumente, Markdown- und README-Dateien in OpenCloud bearbeiten.
 
 - [Verlauf und Aktivitäten](./history/index.md)  
   Dateiversionen und Aktivitäten in OpenCloud nachvollziehen.
