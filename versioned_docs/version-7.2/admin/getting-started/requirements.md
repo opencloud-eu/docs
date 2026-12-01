@@ -38,7 +38,7 @@ The following requirements are based on the ownCloud Desktop documentation and a
 | :------------------------------ | :------------------------------------------------------------------------------------------------------------- |
 | Windows (x64)                   | Windows 10 (version 1809 or later), Windows 11                                                                 |
 | macOS (Intel and Apple Silicon) | macOS 13 or later                                                                                              |
-| Linux                          | Latest two versions of supported distributions and the previous Ubuntu LTS release, where technically feasible |
+| Linux                           | Latest two versions of supported distributions and the previous Ubuntu LTS release, where technically feasible |
 
 For installation and setup information, see the [Desktop Client documentation](../../user/desktop-client/).
 
