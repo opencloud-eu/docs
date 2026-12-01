@@ -18,11 +18,11 @@ export const redirects = [
     },
     // user/files-and-folders was grouped into topic sub-folders
     {
-        to: '/docs/next/user/files-and-folders/organize-and-find/favorites',
+        to: '/docs/next/user/files-and-folders/organize/favorites',
         from: ['/docs/next/user/files-and-folders/favorites'],
     },
     {
-        to: '/docs/next/user/files-and-folders/organize-and-find/search',
+        to: '/docs/next/user/files-and-folders/find/search',
         from: ['/docs/next/user/files-and-folders/search'],
     },
     {
@@ -30,7 +30,7 @@ export const redirects = [
         from: ['/docs/next/user/files-and-folders/create-rename-move'],
     },
     {
-        to: '/docs/next/user/files-and-folders/view-and-edit/readme-files',
+        to: '/docs/next/user/files-and-folders/view/readme-files',
         from: ['/docs/next/user/files-and-folders/readme-files'],
     },
     {
@@ -46,7 +46,7 @@ export const redirects = [
         from: ['/docs/next/user/files-and-folders/versions'],
     },
     {
-        to: '/docs/next/user/files-and-folders/organize-and-find/shortcut',
+        to: '/docs/next/user/files-and-folders/organize/shortcut',
         from: ['/docs/next/user/files-and-folders/shortcut'],
     },
     {
@@ -54,11 +54,11 @@ export const redirects = [
         from: ['/docs/next/user/files-and-folders/e2ee-folders'],
     },
     {
-        to: '/docs/next/user/files-and-folders/view-and-edit/photos-and-videos',
+        to: '/docs/next/user/files-and-folders/view/photos-and-videos',
         from: ['/docs/next/user/files-and-folders/photos-and-videos'],
     },
     {
-        to: '/docs/next/user/files-and-folders/organize-and-find/tags',
+        to: '/docs/next/user/files-and-folders/organize/tags',
         from: ['/docs/next/user/files-and-folders/tags'],
     },
     {
@@ -70,15 +70,15 @@ export const redirects = [
         from: ['/docs/next/user/files-and-folders/activities'],
     },
     {
-        to: '/docs/next/user/files-and-folders/view-and-edit/markdown-editor',
+        to: '/docs/next/user/files-and-folders/editors/markdown-editor',
         from: ['/docs/next/user/files-and-folders/markdown-editor'],
     },
     {
-        to: '/docs/user/files-and-folders/organize-and-find/favorites',
+        to: '/docs/user/files-and-folders/organize/favorites',
         from: ['/docs/user/files-and-folders/favorites'],
     },
     {
-        to: '/docs/user/files-and-folders/organize-and-find/search',
+        to: '/docs/user/files-and-folders/find/search',
         from: ['/docs/user/files-and-folders/search'],
     },
     {
@@ -86,7 +86,7 @@ export const redirects = [
         from: ['/docs/user/files-and-folders/create-rename-move'],
     },
     {
-        to: '/docs/user/files-and-folders/view-and-edit/readme-files',
+        to: '/docs/user/files-and-folders/view/readme-files',
         from: ['/docs/user/files-and-folders/readme-files'],
     },
     {
@@ -102,7 +102,7 @@ export const redirects = [
         from: ['/docs/user/files-and-folders/versions'],
     },
     {
-        to: '/docs/user/files-and-folders/organize-and-find/shortcut',
+        to: '/docs/user/files-and-folders/organize/shortcut',
         from: ['/docs/user/files-and-folders/shortcut'],
     },
     {
@@ -110,11 +110,11 @@ export const redirects = [
         from: ['/docs/user/files-and-folders/e2ee-folders'],
     },
     {
-        to: '/docs/user/files-and-folders/view-and-edit/photos-and-videos',
+        to: '/docs/user/files-and-folders/view/photos-and-videos',
         from: ['/docs/user/files-and-folders/photos-and-videos'],
     },
     {
-        to: '/docs/user/files-and-folders/organize-and-find/tags',
+        to: '/docs/user/files-and-folders/organize/tags',
         from: ['/docs/user/files-and-folders/tags'],
     },
     {
@@ -126,7 +126,7 @@ export const redirects = [
         from: ['/docs/user/files-and-folders/activities'],
     },
     {
-        to: '/docs/user/files-and-folders/view-and-edit/markdown-editor',
+        to: '/docs/user/files-and-folders/editors/markdown-editor',
         from: ['/docs/user/files-and-folders/markdown-editor'],
     },
     {
@@ -301,12 +301,94 @@ export const redirects = [
     },
     // user/collabora moved to files-and-folders/view-and-edit
     {
-        to: '/docs/next/user/files-and-folders/view-and-edit/collabora',
+        to: '/docs/next/user/files-and-folders/editors/collabora',
         from: ['/docs/next/user/collabora'],
     },
     {
-        to: '/docs/user/files-and-folders/view-and-edit/collabora',
+        to: '/docs/user/files-and-folders/editors/collabora',
         from: ['/docs/user/collabora'],
+    },
+    // files-and-folders: view-and-edit split into view and editors
+    {
+        to: '/docs/next/user/files-and-folders/view/readme-files',
+        from: ['/docs/next/user/files-and-folders/view-and-edit/readme-files'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/view/photos-and-videos',
+        from: ['/docs/next/user/files-and-folders/view-and-edit/photos-and-videos'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/editors/collabora',
+        from: ['/docs/next/user/files-and-folders/view-and-edit/collabora'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/editors/markdown-editor',
+        from: ['/docs/next/user/files-and-folders/view-and-edit/markdown-editor'],
+    },
+    {
+        to: '/docs/user/files-and-folders/view/readme-files',
+        from: ['/docs/user/files-and-folders/view-and-edit/readme-files'],
+    },
+    {
+        to: '/docs/user/files-and-folders/view/photos-and-videos',
+        from: ['/docs/user/files-and-folders/view-and-edit/photos-and-videos'],
+    },
+    {
+        to: '/docs/user/files-and-folders/editors/collabora',
+        from: ['/docs/user/files-and-folders/view-and-edit/collabora'],
+    },
+    {
+        to: '/docs/user/files-and-folders/editors/markdown-editor',
+        from: ['/docs/user/files-and-folders/view-and-edit/markdown-editor'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/view',
+        from: ['/docs/next/user/files-and-folders/view-and-edit'],
+    },
+    {
+        to: '/docs/user/files-and-folders/view',
+        from: ['/docs/user/files-and-folders/view-and-edit'],
+    },
+    // files-and-folders: organize-and-find split into organize and find
+    {
+        to: '/docs/next/user/files-and-folders/organize/favorites',
+        from: ['/docs/next/user/files-and-folders/organize-and-find/favorites'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/find/search',
+        from: ['/docs/next/user/files-and-folders/organize-and-find/search'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/organize/shortcut',
+        from: ['/docs/next/user/files-and-folders/organize-and-find/shortcut'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/organize/tags',
+        from: ['/docs/next/user/files-and-folders/organize-and-find/tags'],
+    },
+    {
+        to: '/docs/next/user/files-and-folders/organize',
+        from: ['/docs/next/user/files-and-folders/organize-and-find'],
+    },
+    {
+        to: '/docs/user/files-and-folders/organize/favorites',
+        from: ['/docs/user/files-and-folders/organize-and-find/favorites'],
+    },
+    {
+        to: '/docs/user/files-and-folders/find/search',
+        from: ['/docs/user/files-and-folders/organize-and-find/search'],
+    },
+    {
+        to: '/docs/user/files-and-folders/organize/shortcut',
+        from: ['/docs/user/files-and-folders/organize-and-find/shortcut'],
+    },
+    {
+        to: '/docs/user/files-and-folders/organize/tags',
+        from: ['/docs/user/files-and-folders/organize-and-find/tags'],
+    },
+    {
+        to: '/docs/user/files-and-folders/organize',
+        from: ['/docs/user/files-and-folders/organize-and-find'],
     },
     // Add more redirects here as needed
 ];

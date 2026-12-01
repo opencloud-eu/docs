@@ -1,6 +1,6 @@
 {
-  "label": "History and Activity",
-  "position": 40,
+  "label": "History",
+  "position": 60,
   "link": {
     "type": "doc",
     "id": "files-and-folders-history"

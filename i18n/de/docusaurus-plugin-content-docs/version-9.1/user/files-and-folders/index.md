@@ -14,14 +14,20 @@ Die Anleitungen sind nach Themen gruppiert – von den Grundlagen bis zur Ende-z
 - [Grundlagen](./basics/index.md)  
   Dateien und Ordner in OpenCloud erstellen, umbenennen, verschieben, hochladen, herunterladen, entpacken, löschen und wiederherstellen.
 
-- [Ordnen und Finden](./organize-and-find/index.md)  
-  Dateien und Ordner in OpenCloud suchen, markieren, verschlagworten und verknüpfen.
+- [Ordnen](./organize/index.md)  
+  Dateien und Ordner in OpenCloud markieren, verschlagworten und verknüpfen.
 
-- [Ansehen und Bearbeiten](./view-and-edit/index.md)  
-  Fotos und Videos ansehen sowie Office-Dokumente, Markdown- und README-Dateien in OpenCloud bearbeiten.
+- [Finden](./find/index.md)  
+  Dateien und Ordner nach Namen, Inhalten oder Tags suchen.
 
-- [Verlauf und Aktivitäten](./history/index.md)  
-  Dateiversionen und Aktivitäten in OpenCloud nachvollziehen.
+- [Ansehen](./view/index.md)  
+  Fotos, Videos und README-Dateien in OpenCloud ansehen.
+
+- [Editoren](./editors/index.md)  
+  Office-Dokumente mit Collabora und Markdown-Dateien mit dem Markdown-Editor bearbeiten.
+
+- [Verlauf](./history/index.md)  
+  Nachvollziehen, wie sich Dateien und Ordner verändert haben: frühere Versionen wiederherstellen und sehen, wer wann was getan hat.
 
 - [Verschlüsselung](./encryption/index.md)  
   Dateien und Ordner in OpenCloud mit Ende-zu-Ende-Verschlüsselung schützen.

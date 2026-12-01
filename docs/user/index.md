@@ -35,7 +35,7 @@ You can access OpenCloud in different ways, depending on your workflow:
 
 - The [Android App](./android-app/) provides convenient access to files and essential actions on Android devices.
 
-- [Collabora in OpenCloud](./files-and-folders/view-and-edit/collabora.md) provides browser-based document editing and real-time collaboration for supported office files stored in OpenCloud.
+- [Collabora in OpenCloud](./files-and-folders/editors/collabora.md) provides browser-based document editing and real-time collaboration for supported office files stored in OpenCloud.
 
 Each client and integration is designed for a specific use case: the Web Client for full-featured browser access, the Desktop Client for local synchronization, the mobile apps for mobile access and everyday tasks, and Collabora Online for browser-based document editing and collaboration.
 
@@ -73,7 +73,7 @@ You can switch between the Rolling version and specific release versions using t
 - [User Interface and Navigation](./general/)  
   Learn how to navigate the Web Client, adjust account settings, and customize the interface.
 
-- [Collabora Online](./files-and-folders/view-and-edit/collabora.md)  
+- [Collabora Online](./files-and-folders/editors/collabora.md)  
   Get an overview of the document editing and collaboration features available through Collabora Online in OpenCloud.
 
 - [Manage Files and Folders](./files-and-folders/)  
