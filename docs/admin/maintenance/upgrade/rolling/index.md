@@ -8,7 +8,8 @@ draft: false
 
 # Rolling Upgrades
 
-Rolling releases contain the latest features and are published every three weeks. They are intended for enthusiasts and evaluation, not for production environments.  
+Rolling releases include the latest features and are typically published every three weeks. They are intended for enthusiasts and evaluation purposes and are not recommended for production environments.
+
 This section contains the version-specific steps for upgrading to a new Rolling release. Use these guides together with the [Standard Upgrade Guide](../upgrade.md), which describes the general upgrade procedure. For more information about the release types, see the [Release Lifecycle](../../../resources/lifecycle.md).
 
 ## In this section
