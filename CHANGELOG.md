@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-11-30
+## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-12-01
 
 ### ❤️ Thanks to all contributors! ❤️
 
@@ -12,6 +12,7 @@
 
 ### 📦️ Build&Tools
 
+- Update docs [[#1420](https://github.com/opencloud-eu/docs/pull/1420)]
 - Update docs [[#1413](https://github.com/opencloud-eu/docs/pull/1413)]
 
 ## [3.63.0](https://github.com/opencloud-eu/docs/releases/tag/3.63.0) - 2026-11-27
