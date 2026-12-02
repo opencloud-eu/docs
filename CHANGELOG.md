@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-12-01
+## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-12-02
 
 ### ❤️ Thanks to all contributors! ❤️
 
@@ -12,6 +12,7 @@
 
 ### 📦️ Build&Tools
 
+- chore(deps-dev): bump likec4 from 1.61.0 to 1.61.1 [[#1418](https://github.com/opencloud-eu/docs/pull/1418)]
 - Update docs [[#1420](https://github.com/opencloud-eu/docs/pull/1420)]
 - Update docs [[#1413](https://github.com/opencloud-eu/docs/pull/1413)]
 
