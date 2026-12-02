@@ -17,13 +17,19 @@ Consider using dedicated hardware for this service in case more resources are ne
 
 * [Search backends](#search-backends)
   * [Bleve](#bleve)
+    * [Memory](#memory)
   * [OpenSearch](#opensearch)
   * [Bringing an existing index over](#bringing-an-existing-index-over)
 * [Query language](#query-language)
+  * [Quoting values](#quoting-values)
+* [Query template](#query-template)
+* [Paging and counts](#paging-and-counts)
 * [Content analysis / Extraction](#content-analysis--extraction)
   * [Basic](#basic)
   * [Tika](#tika)
-* [Manually Trigger Re-Indexing a Space](#manually-trigger-reindexing-a-space)
+    * [Files Tika Cannot Parse](#files-tika-cannot-parse)
+* [Manually Trigger Re-Indexing a Space](#manually-trigger-re-indexing-a-space)
+* [Optimizing the Index](#optimizing-the-index)
 * [Metrics](#metrics)
 
 ## Search backends
@@ -43,6 +49,12 @@ It is straightforward to set up and requires no additional services to run.
 The following optional settings can be set:
 
 *   `SEARCH_ENGINE_BLEVE_DATA_PATH=/path/to/bleve/index` (default: `$OC_BASE_DATA_PATH/search`): Path to store the bleve index.
+
+#### Memory
+
+Bleve stores the index in segments and merges smaller segments into larger ones in the background. A merge keeps the positions of each word across the whole new segment in memory, so it can briefly need much more memory than indexing or searching. How much depends on the size of the segments, and they grow with the index.
+
+This mostly matters with content extraction and many large text files, such as books or long documents. As a rough guide, keep about a tenth of the index size (the size of the bleve directory in the data path) free in addition to what OpenCloud otherwise uses, and expect that to grow along with the index. Merges run whenever bleve decides to, not only during a reindex. If the search service is killed for running out of memory while or after indexing, give it more memory.
 
 ### OpenSearch
 
@@ -97,6 +109,56 @@ Not all parts are supported, the following list gives an overview of parts that 
 
 In [this ADR](https://github.com/owncloud/ocis/blob/docs/ocis/adr/0020-file-search-query-language.md) you can read why KQL was chosen.
 
+### Quoting values
+
+Put a value in double quotes when it contains a space, a parenthesis or a double quote, or when it should not be read as an operator such as `AND`, `OR` or `NOT`: `name:"quarterly report"`, `tag:"draft (old)"`, `name:"rock AND roll"`.
+
+Inside the quotes only the double quote is special. Write it twice to search for one double quote, as the [KQL specification](https://learn.microsoft.com/en-us/openspecs/sharepoint_protocols/ms-kql/56ed4d93-d021-430b-a367-972122d00111) defines it:
+
+```
+name:"*""draft""*"
+```
+
+finds `Offer "draft" v2.pdf`. Every other character stands for itself, the backslash and the slash included:
+
+| Character | In a quoted value | In an unquoted value |
+|---|---|---|
+| `"` | write it twice: `""` | not allowed, the query is rejected |
+| `\` | itself: `content:"C:\temp\new"` | itself: `name:back\slash.txt` |
+| `/` | itself: `tag:"a/b"` | itself: `mediatype:image/png` |
+| space, `(`, `)` | itself | can't be part of the value |
+| `*` | matches any number of characters | matches any number of characters |
+| `?` | matches exactly one character | matches exactly one character |
+
+A backslash does not escape anything. `name:"*\"draft\"*"` does not look for a quoted `draft`, it is `name:"*\"` followed by `draft\` and `"*"`.
+
+`*` and `?` are always wildcards, there is no way to search for a literal `*` or `?`.
+
+To build a query from user input, replace every `"` in the input with `""` and put the result in double quotes, for example `name:"*` + input + `*"`. Nothing else needs escaping.
+
+The quotes only decide what the value is. Whether a character takes part in the match depends on the field: `content` and the words of `name` and `title` are matched by their words, so `content:"""draft"""` finds the same documents as `content:"draft"`, while a wildcard on `name` or a tag compares the whole value including its quotes.
+
+## Query template
+
+`SEARCH_QUERY_TEMPLATE` is a KQL template every search runs through. Default:
+
+```
+({{.QUERY}}) AND (NOT path:"./.space" AND NOT id:{{.SPACE_ROOT_PERSONAL}})
+```
+
+*   `({{.QUERY}})` the user's search. Keep the parentheses.
+*   `{{.SPACE_ROOT_PERSONAL}}` / `{{.SPACE_ROOT_PROJECT}}` become the current space root, else a non-matching id.
+
+Empty turns it off. The service checks the template at startup.
+
+## Paging and counts
+
+Matches are ordered by score, matches of the same score by their id. Pages are therefore stable as long as the index does not change. Between two requests a write can change scores and shift offsets, so a match can show up on two pages or on none. On OpenSearch every search of a user goes to the same shard copies, because replicas may score a document differently.
+
+How deep a search pages depends on the engine. Bleve has no limit. OpenSearch answers up to `index.max_result_window` matches of a space, 10000 by default, and rejects an offset and page size that reach beyond it as a bad request. The setting can be raised on the index, at the cost of memory per request on the OpenSearch nodes.
+
+The total and the aggregation buckets count a resource once per way it reaches the user. A file in a folder that was shared twice with the user, or in a project space the user is a member of and also received a share from, is counted once per share or space and listed as often.
+
 ## Content analysis / Extraction
 
 The search service supports the following content extraction methods:
@@ -129,6 +191,20 @@ The following settings must be set:
 Additionally, the following optional settings can be set:
 
 *   `SEARCH_EXTRACTOR_TIKA_CLEAN_STOP_WORDS=true` (default: `true`): ignore stop words like `I`, `you`, `the` during content extraction.
+*   `SEARCH_CONTENT_EXTRACTION_SIZE_LIMIT=20971520` (default: 20 MiB): files up to this size get their content extracted. Of a larger file only the metadata is extracted, such as EXIF or the image size, from its first bytes up to this size.
+*   `SEARCH_EXTRACTOR_TIKA_TIMEOUT=5m` (default: `5m`): the time one extraction may take, from downloading the file to the answer of Tika. A longer one counts as a failure of the file, see below. Raise it if OCR of large files takes longer, `0` disables the limit.
+
+#### Files Tika Cannot Parse
+
+A file Tika cannot parse, such as a broken PDF or an image the OCR fails on, is still indexed by name, path and tags, so it stays findable. The same goes for a file the storage refuses to hand out, for example one deleted meanwhile, and for a file whose extraction takes longer than `SEARCH_EXTRACTOR_TIKA_TIMEOUT` while Tika still answers a request for its version. The content is tried again on the first reindex of its space at least one hour after the failure, and on the first one at least one day after that. After the third failure the service logs a warning with the path and stops trying until the file changes. If Tika or the file is unreachable (a failed connection, a server error, too many requests or a Tika that does not answer its version within five seconds), a space reindex retries the extraction up to five times, one second apart, so a restarting Tika does not leave gaps. Once Tika was unreachable, the reindex asks Tika for its version before each extraction and skips the extraction while it gets no answer. A file still unreachable after that is indexed by name as well, this does not count as a failure and every later reindex tries again. After five such files in a row the reindex assumes Tika is down: it indexes the remaining files by name without retries until an extraction succeeds again, and reports an error naming the number of files indexed by name only once the space is done.
+
+To list the files the service gave up on, search for:
+
+```text
+extractionfailure.count>=3
+```
+
+A reindex with `--force-rescan` (see below) tries these files again regardless of the limit, for example after a Tika upgrade.
 
 ## Manually Trigger Re-Indexing a Space
 
@@ -141,15 +217,29 @@ opencloud search index --space $SPACE_ID
 It can also be used to re-index all spaces:
 
 ```shell
-opencloud search index --all-spaces --insecure
+opencloud search index --all-spaces
 ```
 
 Please note that a reindex only picks up new or changed files. Files that have already been indexed are not scanned again, even if the configuration or the whole extractor has been changed. To force a full rescan (re-running the extractor on every file) you need to use the `force-rescan` flag:
 
 
 ```shell
-opencloud search index --all-spaces --force-rescan --insecure
+opencloud search index --all-spaces --force-rescan
 ```
+
+The command connects to the service's gRPC address (`SEARCH_GRPC_ADDR`) unless `--endpoint` is given, with the TLS mode set in `OC_GRPC_CLIENT_TLS_MODE`. With `on`, the server certificate is verified against that address, so if `SEARCH_GRPC_ADDR` is a bind address such as `0.0.0.0:9220`, pass `--endpoint` with a host name the certificate is valid for.
+
+## Optimizing the Index
+
+Every write adds segments to the Bleve index, which the service merges in the background. After a large reindex, many segments can remain, and each search has to read all of them. The `optimize` command merges them into one without indexing anything again:
+
+```shell
+opencloud search optimize
+```
+
+The index stays searchable and writable while it is optimized. The command returns once the merge is done. Pressing Ctrl+C stops the merge; if a background merge is running at that moment, the command stops once that one is done. A merge that fails, for example because the disk is full, is retried by Bleve until it succeeds, so the command does not return; Ctrl+C ends it. It takes the same `--endpoint` and `--insecure` flags as `index`.
+
+The command applies to Bleve only. OpenSearch merges its segments according to the merge policy of the cluster, so the command reports it as not supported there.
 
 ## Metrics
 

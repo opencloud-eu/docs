@@ -20,6 +20,8 @@
 |`OC_EVENTS_ENABLE_TLS`<br/>`SHARING_EVENTS_ENABLE_TLS`| 1.0.0 |bool|`Enable TLS for the connection to the events broker. The events broker is the OpenCloud service which receives and delivers events between the services.`|`"false"`|
 |`OC_EVENTS_AUTH_USERNAME`<br/>`SHARING_EVENTS_AUTH_USERNAME`| 1.0.0 |string|`Username for the events broker.`|`""`|
 |`OC_EVENTS_AUTH_PASSWORD`<br/>`SHARING_EVENTS_AUTH_PASSWORD`| 1.0.0 |string|`Password for the events broker.`|`""`|
+|`OC_AUDIT_ENABLED`<br/>`SHARING_AUDIT_ENABLED`| next |bool|`Emit audit events for the CS3 calls of the service to the audit stream.`|`"false"`|
+|`OC_AUDIT_MODE`<br/>`SHARING_AUDIT_MODE`| next |string|`What happens when an audit event can't be stored. 'best_effort', the only mode for now, never blocks a request and counts dropped events.`|`"best_effort"`|
 |`OC_SERVICE_ACCOUNT_ID`<br/>`SHARING_SERVICE_ACCOUNT`| 7.0.0 |string|`The ID of the service account the service should use. See the 'auth-service' service description for more details.`|`""`|
 |`OC_SERVICE_ACCOUNT_SECRET`<br/>`SHARING_SERVICE_ACCOUNT_SECRET`| 7.0.0 |string|`The service account secret.`|`""`|
 |`SHARING_SKIP_USER_GROUPS_IN_TOKEN`| 1.0.0 |bool|`Disables the loading of user's group memberships from the reva access token.`|`"false"`|
@@ -32,6 +34,7 @@
 |`OC_SYSTEM_USER_API_KEY`<br/>`SHARING_USER_JSONCS3_SYSTEM_USER_API_KEY`| 1.0.0 |string|`API key for the STORAGE-SYSTEM system user.`|`""`|
 |`SHARING_USER_JSONCS3_CACHE_TTL`| 1.0.0 |int|`TTL for the internal caches in seconds.`|`"0"`|
 |`OC_MAX_CONCURRENCY`<br/>`SHARING_USER_JSONCS3_MAX_CONCURRENCY`| 1.0.0 |int|`Maximum number of concurrent go-routines. Higher values can potentially get work done faster but will also cause more load on the system. Values of 0 or below will be ignored and the default value will be used.`|`"1"`|
+|`SHARING_USER_JSONCS3_SKIP_MIGRATIONS`| 9.0.0 |bool|`Do not run the share manager data migrations on startup. Only meant for test environments, skipped migrations are not applied later.`|`"false"`|
 |`SHARING_USER_JSON_FILE`| 1.0.0 |string|`Path to the JSON file where shares will be persisted. If not defined, the root directory derives from $OC_BASE_DATA_PATH/storage.`|`"/var/lib/opencloud/storage/shares.json"`|
 |`SHARING_USER_CS3_PROVIDER_ADDR`| 1.0.0 |string|`GRPC address of the STORAGE-SYSTEM service.`|`"eu.opencloud.api.storage-system"`|
 |`OC_SYSTEM_USER_ID`<br/>`SHARING_USER_CS3_SYSTEM_USER_ID`| 1.0.0 |string|`ID of the OpenCloud STORAGE-SYSTEM system user. Admins need to set the ID for the STORAGE-SYSTEM system user in this config option which is then used to reference the user. Any reasonable long string is possible, preferably this would be an UUIDv4 format.`|`""`|
@@ -62,3 +65,5 @@
 |`OC_PASSWORD_POLICY_MIN_DIGITS`<br/>`SHARING_PASSWORD_POLICY_MIN_DIGITS`| 1.0.0 |int|`Define the minimum number of digits. Defaults to 1 if not set.`|`"1"`|
 |`OC_PASSWORD_POLICY_MIN_SPECIAL_CHARACTERS`<br/>`SHARING_PASSWORD_POLICY_MIN_SPECIAL_CHARACTERS`| 1.0.0 |int|`Define the minimum number of characters from the special characters list to be present. Defaults to 1 if not set.`|`"1"`|
 |`OC_PASSWORD_POLICY_BANNED_PASSWORDS_LIST`<br/>`SHARING_PASSWORD_POLICY_BANNED_PASSWORDS_LIST`| 1.0.0 |string|`Path to the 'banned passwords list' file. This only impacts public link password validation. See the documentation for more details.`|`""`|
+|`OC_DISABLE_NEW_USER_SHARES`| next |bool|`Reject the creation of new user and group shares. Existing shares keep working. Adding members to spaces is not affected.`|`"false"`|
+|`OC_DISABLE_NEW_PUBLIC_LINKS`| next |bool|`Reject the creation of new public links and turning internal links into public links. Internal links and existing public links keep working.`|`"false"`|

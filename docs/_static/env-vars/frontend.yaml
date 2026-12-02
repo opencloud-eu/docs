@@ -65,6 +65,7 @@ reva:
 machine_auth_api_key: ""
 skip_user_groups_in_token: false
 max_quota: 0
+default_quota: "1000000000"
 upload_max_chunk_size: 10000000
 upload_http_method_override: ""
 default_upload_protocol: tus
@@ -114,6 +115,8 @@ ocdav:
   shares_namespace: /Shares
   ocm_namespace: /public
   public_url: https://localhost:9200
+  thumbnails:
+    additional_source_types: []
   insecure: false
   enable_http_tpc: false
   gateway_request_timeout: 84300
@@ -142,13 +145,16 @@ middleware:
   auth:
     credentials_by_user_agent: {}
 events:
-  endpoint: ""
-  cluster: ""
+  endpoint: 127.0.0.1:9233
+  cluster: opencloud-cluster
   tls_insecure: false
   tls_root_ca_certificate: ""
   enable_tls: false
   username: ""
   password: ""
+audit:
+  enabled: false
+  mode: best_effort
 grpc_client_tls: null
 auto_accept_shares: false
 service_account:
@@ -161,6 +167,11 @@ password_policy:
   min_digits: 1
   min_special_characters: 1
   banned_passwords_list: ""
+validation:
+  max_tag_length: 100
 configurable_notifications: true
+disable_new_user_shares: false
+disable_new_public_links: false
+server_managed_spaces: false
 groupware:
   enabled: false

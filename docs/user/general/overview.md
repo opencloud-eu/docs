@@ -17,7 +17,10 @@ The OpenCloud web interface consists of several areas that help you to work effi
     src={require("./img/overview/overview.png").default}
     alt="Overview"
     width="1920"
+    height="1080"
     style={{ display: 'block', width: '100%', height: 'auto' }}
+    loading="lazy"
+    decoding="async"
   />
   <OverviewMarker
     aria-hidden="true"
@@ -62,11 +65,10 @@ Allows you to edit, move or delete several selected files at the same time.
 
 ## 8. View Modes
 
-Provides various display options for the file list:
+Provides two display options for the file list:
 
-- List view
-- Tile view
-- Condensed view
+- Gridview
+- Listview
 
 ## 9. View Settings
 
@@ -88,22 +90,18 @@ Here you can customize additional display options such as sorting or column sele
 
     Provides further options for files, folders or spaces.
 
-## 14. Actions Panel
-
-    Shows possible actions for the selected file, e.g. rename or move.
-
-## 15. Shares Panel
+## 14. Shares Panel
 
     Here you can share files and folders internally or externally and manage permissions.
 
-## 16. Versions
+## 15. Versions
 
     Shows an overview of the versions of a selected file or folder.
 
-## 17. Activity Panel
+## 16. Activity Panel
 
     Shows an overview of changes and activities within a space or file.
 
-## 18. Context Menu
+## 17. Context Menu
 
     Right-clicking on a file or folder opens the context menu with specific options.

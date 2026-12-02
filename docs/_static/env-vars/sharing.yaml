@@ -26,6 +26,9 @@ events:
   enable_tls: false
   auth_username: ""
   auth_password: ""
+audit:
+  enabled: false
+  mode: best_effort
 service_account:
   service_account_id: ""
   service_account_secret: ""
@@ -41,6 +44,7 @@ user_sharing_drivers:
     system_user_api_key: ""
     cache_ttl: 0
     max_concurrency: 1
+    skip_migrations: false
   json:
     file: /var/lib/opencloud/storage/shares.json
   cs3:
@@ -79,3 +83,5 @@ password_policy:
   min_digits: 1
   min_special_characters: 1
   banned_passwords_list: ""
+disable_new_user_shares: false
+disable_new_public_links: false

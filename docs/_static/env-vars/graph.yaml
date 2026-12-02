@@ -57,6 +57,8 @@ api:
   graph_assign_default_user_role: true
   graph_identity_search_min_length: 3
   show_email_in_results: false
+  disable_new_user_shares: false
+  export_personal_data_rate_limit: 5
 reva:
   address: eu.opencloud.api.gateway
   tls:
@@ -136,6 +138,9 @@ events:
   enable_tls: false
   username: ""
   password: ""
+audit:
+  enabled: false
+  mode: best_effort
 unified_roles:
   available_roles:
   - b1e2218d-eef8-4d4c-b82d-0f1a1b48f3b5
@@ -145,7 +150,11 @@ unified_roles:
   - 2d00ce52-1fc2-4dbc-8b95-a73b73395f5a
   - 1c996275-f1c9-4e71-abdf-a42f6495e960
   - 312c0871-5ef7-4b3a-85b6-0e4074c64049
+thumbnails:
+  additional_source_types: []
+  space_image_max_input_image_file_size: 50MB
 max_concurrency: 20
+received_shares_stat_timeout: 10s
 keycloak:
   base_path: ""
   client_id: ""
@@ -156,6 +165,8 @@ keycloak:
 service_account:
   service_account_id: ""
   service_account_secret: ""
+validation:
+  max_tag_length: 100
 machine_auth_api_key: ""
 metadata_config:
   gateway_addr: eu.opencloud.api.storage-system

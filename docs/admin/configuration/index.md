@@ -11,16 +11,10 @@ Use these guides to tune OpenCloud behavior, integrations, and default settings.
 
 ## In this section
 
-- [Authentication and Identity Management](./authentication-and-user-management/) - Internal and external IDP setup
-- [Storage](./storage/) - Storage drivers and backend setup
-- [Collabora](./collabora/) - Collabora integration and document compatibility
-- [Set Default Quota](./set-default-quota.md)
-- [Frontend Update Check](./frontend-update-check.md)
-- [Mail Notifications](./mail-notifications.md)
-- [Radicale Integration](./radicale-integration.md)
-- [Collaborative Editing](./collaborative-editing.md)
-- [Web Applications](./web-applications.md)
-- [Link Password Policy](./link-password-policy.md)
-- [Default Language](./default-language.md)
-- [Euro Office](./euro-office.md) - Community supported Euro Office setup
-- [Logging](./logging.md)
+- [Authentication and Identity Management](./authentication-and-user-management/index.md) - Internal and external IDP, Keycloak, user management
+- [Storage](./storage/index.md) - Storage drivers (PosixFS, DecomposedS3) and default user quota
+- [Office and Editing](./office-and-editing/index.md) - Collabora, Euro Office, collaborative editing with Yjs
+- [Sharing and Federation](./sharing-and-federation/index.md) - Public link passwords, guest users, Open Cloud Mesh (OCM)
+- [Web Interface](./web-interface/index.md) - Default language, web apps, announcement banner, update check
+- [Integrations](./integrations/index.md) - Radicale (calendar and contacts), n8n, imagor thumbnailer
+- [Notifications and Logging](./notifications-and-logging/index.md) - Mail notifications and server logging

@@ -1,5 +1,9 @@
 ---
-title: 'Internal and External IDP'
+sidebar_position: 0
+id: authentication-and-user-management
+title: 'Authentication and Identity Management'
+description: 'Configure authentication, identity providers, and user management in OpenCloud'
+draft: false
 ---
 
 # Internal and External IDP
@@ -62,3 +66,14 @@ This mode is suitable in scenarios where the OpenIDConnect provider is external 
 OpenCloud can disable users for login to actively prevent unwanted access to the system when the workflow with the external Identity Provider is slow or indirect. In this case, the LDAP server needs an OpenCloud Schema and write access for the LDAP bind user.
 
 For detailed configuration and setup instructions, see the [Keycloak with Autoprovisioning](./keycloak#autoprovisioning-mode) guide.
+
+## In this section
+
+- [External OpenID Connect identity provider](./external-idp.md)  
+  Requirements for connecting an external OpenID Connect identity provider to OpenCloud.
+
+- [Keycloak integration](./keycloak.md)  
+  Configure Keycloak in Shared User Directory mode or Autoprovisioning mode.
+
+- [Add users with Keycloak](./keycloak-user.md)  
+  Create new users in Keycloak, assign roles, and enable self-registration.
