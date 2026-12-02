@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 id: default-user-quota
-title: Set default user quota
+title: Set Default User Quota
 description: How to set default user quota
 draft: false
 ---

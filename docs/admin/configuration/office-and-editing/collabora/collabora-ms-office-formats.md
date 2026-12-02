@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: collabora-ms-office-formats
-title: Enable MS-Office formats
+title: Enable MS-Office Formats
 description: How to enable MS-Office formats
 draft: false
 ---

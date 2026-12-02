@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: upload-make-available-offline
-title: Upload - Make available offline
+title: Upload - Make Available Offline
 description: Upload files in iOS
 draft: false
 ---

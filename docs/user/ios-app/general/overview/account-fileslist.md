@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: account-fileslist
-title: Fileslist Menu
+title: Files List Menu
 description: Fileslist Menu
 draft: false
 ---
