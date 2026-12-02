@@ -130,7 +130,8 @@ a single flat table holds the summary as well:
   "totalUsers": 6,
   "roles": [
     { "role": "User", "users": 3 },
-    { "role": "Admin", "users": 2 }
+    { "role": "Admin", "users": 2 },
+    { "role": "Space Admin", "users": 1 }
   ]
 }
 ```
@@ -139,6 +140,7 @@ a single flat table holds the summary as well:
 totalUsers,role,users
 6,User,3
 6,Admin,2
+6,Space Admin,1
 ```
 
 The sign-in fields are absent entirely unless `--with-sign-in` is given, rather than present and
@@ -226,6 +228,8 @@ does not hold the OpenCloud schema. The report keeps that apart from a real zero
 | Not available, no user has a recorded sign-in                                          | `N/A`   | `null`            | empty cell |
 | A real zero, sign-ins are recorded but nobody in this role signed in inside the window | `0`     | `0`               | `0`        |
 
-A role showing `0` on an instance whose other roles show numbers is a genuine finding: those accounts
-exist and were not used inside the window. A report showing `N/A` everywhere is a statement about the
-deployment, not about the users, and the table says so in a warning below it.
+A role showing `0` on an instance whose other roles show numbers is a genuine finding: nobody in that
+role signed in through OIDC inside the window. It is not proof that the accounts were idle. A user
+working in an existing session, or a client authenticating against the API, produces no sign-in
+event, as described above. A report showing `N/A` everywhere is a statement about the deployment,
+not about the users, and the table says so in a warning below it.
