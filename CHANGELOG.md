@@ -12,6 +12,7 @@
 
 ### 📦️ Build&Tools
 
+- chore(deps-dev): bump @types/react from 19.3.0 to 19.3.3 [[#1419](https://github.com/opencloud-eu/docs/pull/1419)]
 - chore(deps-dev): bump likec4 from 1.61.0 to 1.61.1 [[#1418](https://github.com/opencloud-eu/docs/pull/1418)]
 - Update docs [[#1420](https://github.com/opencloud-eu/docs/pull/1420)]
 - Update docs [[#1413](https://github.com/opencloud-eu/docs/pull/1413)]
