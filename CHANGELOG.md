@@ -4,7 +4,11 @@
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@Heiko-Pohl, @openclouders
+@Heiko-Pohl, @Svanvith, @openclouders
+
+### 👷 Admin Documentation
+
+- add requirements for the clients [[#1209](https://github.com/opencloud-eu/docs/pull/1209)]
 
 ### 👤 User Documentation
 
