@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 id: keycloak-user
-title: Adding user with Keycloak
+title: Add Users with Keycloak
 description: Adding user with Keycloak
 draft: false
 ---
