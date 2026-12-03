@@ -73,7 +73,7 @@ When a lock is released depends on its cause.
 
 ### WebDAV clients
 
-The lock is released when the WebDAV client closes the file and removes the lock, or when the lock time set by the client expires.
+The lock is released when the WebDAV client unlocks the file or when the lock expires. If the client requests `Timeout: Infinite` or sends no timeout, the lock has no expiration date. In that case, the file stays locked if the client crashes or loses its connection before unlocking it.
 
 ## What does a lock look like?
 
@@ -103,6 +103,7 @@ In many cases the lock is temporary. Users can:
 An administrator should check when:
 
 - an Office file is still locked after all users have closed it and the lock should have expired
+- a file locked by a WebDAV client stays locked
 - an uploaded file stays in the processing state
 - uploads disappear again or changes are reverted after the upload
 - several files are affected

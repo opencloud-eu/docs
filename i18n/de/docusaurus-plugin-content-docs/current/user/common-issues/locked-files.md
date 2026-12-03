@@ -73,7 +73,7 @@ Wann eine Sperre aufgehoben wird, hängt von ihrer Ursache ab.
 
 ### WebDAV-Clients
 
-Die Sperre wird aufgehoben, wenn der WebDAV-Client die Datei schließt und die Sperre entfernt oder wenn die vom Client festgelegte Sperrzeit abläuft.
+Die Sperre endet, wenn der WebDAV-Client die Datei entsperrt oder die Sperrzeit abläuft. Sendet der Client `Timeout: Infinite` oder gibt er keine Sperrzeit an, läuft die Sperre nicht automatisch ab. Stürzt der Client ab oder verliert er die Verbindung, bevor er die Datei entsperrt, bleibt sie in diesem Fall gesperrt.
 
 ## Wie wirkt sich eine Sperre aus?
 
@@ -105,6 +105,7 @@ In vielen Fällen ist eine Sperre nur vorübergehend. Benutzer können:
 Ein Administrator sollte prüfen, wenn:
 
 - eine Office-Datei nach dem Schließen durch alle Benutzer weiterhin gesperrt ist, obwohl die Sperre bereits abgelaufen sein sollte
+- eine von einem WebDAV-Client gesetzte Sperre bestehen bleibt
 - eine hochgeladene Datei im Verarbeitungsstatus bleibt
 - Uploads wieder verschwinden oder Änderungen nach dem Upload zurückgesetzt werden
 - mehrere Dateien betroffen sind
