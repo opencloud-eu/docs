@@ -1,7 +1,7 @@
 ---
 sidebar_position: 40
 id: file-conflicts
-title: Handle file conflicts
+title: Handle File Conflicts
 description: How to handle file conflicts
 draft: false
 ---

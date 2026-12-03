@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: space-roles
-title: Space roles in OpenCloud
+title: Space Roles in OpenCloud
 description: Space roles in OpenCloud
 draft: false
 ---
