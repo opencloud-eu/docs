@@ -1,4 +1,8 @@
 {
   "label": "Rolling",
-  "position": 30
+  "position": 30,
+  "link": {
+    "type": "doc",
+    "id": "upgrade-rolling"
+  }
 }

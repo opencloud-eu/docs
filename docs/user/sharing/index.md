@@ -1,10 +1,10 @@
 ---
 sidebar_position: 0
 id: sharing-overview
-title: Share files and folders
+title: Share Files and Folders
 ---
 
-# Share files and folders
+# Share Files and Folders
 
 This section explains how sharing works in OpenCloud. It covers internal sharing with members and groups, public links for external access, Secret File Drop links for receiving uploads, and sharing with users on other OpenCloud instances through ScienceMesh.
 

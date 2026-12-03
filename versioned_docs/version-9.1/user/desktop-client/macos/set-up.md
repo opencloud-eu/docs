@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: set-up
-title: Set up OpenCloud Desktop
+title: Set Up OpenCloud Desktop
 description: Setting up your OpenCloud Desktop
 draft: false
 ---

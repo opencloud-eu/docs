@@ -1,12 +1,12 @@
 ---
 sidebar_position: 50
 id: shortcuts
-title: Shortcut in the OpenCloud Android app
+title: Shortcut in the OpenCloud Android App
 description: Shortcut
 draft: false
 ---
 
-# Shortcut in the OpenCloud Android app
+# Shortcut in the OpenCloud Android App
 
 Here we show you how to create shortcuts in the Android app
 

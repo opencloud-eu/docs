@@ -1,7 +1,7 @@
 ---
 sidebar_position: 30
 id: share-roles
-title: Share roles in OpenCloud
+title: Share Roles in OpenCloud
 description: Share roles in OpenCloud
 draft: false
 ---

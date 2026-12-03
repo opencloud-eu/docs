@@ -1,7 +1,7 @@
 ---
 sidebar_position: 40
 id: view-modes
-title: View modes
+title: View Modes
 description: View modes for the file list in OpenCloud
 draft: false
 ---
