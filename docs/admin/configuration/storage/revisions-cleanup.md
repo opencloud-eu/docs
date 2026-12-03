@@ -192,7 +192,7 @@ A version is as old as the time since it was created, see [How Old Is a Version?
 
 ### Counting From Midnight: `1D`
 
-A duration in days or weeks counts back from the current time by default: `1d` means the last 24 hours. With an uppercase unit, `D` or `W`, it counts from midnight instead (in the time zone of the server): `1D` means "since yesterday at 00:00", `0D` means "since today at 00:00", and `1W` "since 00:00 seven days ago".
+A duration in days or weeks counts back from the current time by default: `1d` means the last 24 hours. With an uppercase unit, `D` or `W`, it counts from midnight instead, in the local time zone of the server (see [Time Zone](#time-zone)): `1D` means "since yesterday at 00:00", `0D` means "since today at 00:00", and `1W` "since 00:00 seven days ago".
 
 For the report, `1d` keeps the versions since yesterday at 15:00, which are versions 1 to 4. `1D` keeps the versions since yesterday at 00:00, which are also versions 1 to 4. The difference shows for a version created yesterday at 09:00: `1d` deletes it, as it is older than 24 hours, while `1D` keeps it, because it is from yesterday.
 
@@ -207,6 +207,8 @@ For the report, `1d` keeps the versions since yesterday at 15:00, which are vers
 | less than a day    | one version per hour         |
 | less than 30 days  | one version per day          |
 | older              | one version per week         |
+
+The slots follow the calendar and the clock in the local time zone of the server (see [Time Zone](#time-zone)): a day starts at midnight, a week on Monday at midnight, and an hour at the full hour, also on the days when daylight saving time begins or ends.
 
 `auto` never deletes the only version of a slot. It deletes versions that were created shortly after each other, of which it only needs one.
 
@@ -303,6 +305,34 @@ With `30d`, this version is kept until November 13, 30 days after the change. So
 The cleanup also orders the versions by the time they were created, for example to find the 10 newest. A version whose content is dated in the future therefore doesn't count as the newest one, and can't push the actual newest versions out.
 
 Versions created before OpenCloud recorded the time of their creation, that is, with an earlier version of OpenCloud, get an estimate instead: the time they were replaced, as far as OpenCloud can tell it from the dates of the newer versions and of the file. The estimate is never later than the current time.
+
+## Time Zone
+
+Some strategies depend on the time of day: `1D` and `1W` count from midnight, and `auto` divides time into hours, days and weeks. For all of them, OpenCloud uses the local time zone of the server:
+
+- With `1D`, "yesterday at 00:00" is midnight in that time zone.
+- A day of `auto` starts at midnight, a week on Monday at midnight, and an hour at the full hour, also on the days when daylight saving time begins or ends.
+- The cleanup command prints its times in that time zone too, with their offset to UTC, for example `2026-11-19T00:00:00+01:00`.
+
+The local time zone is the one set with the `TZ` environment variable. Without `TZ`, it is the time zone of the system, and without that, UTC. Containers usually have no time zone configured, so with OpenCloud Compose or `docker run`, OpenCloud uses UTC unless you set `TZ`.
+
+An example, with the strategy `auto`: a user in Berlin saves a document at 00:30 and again at 23:30 on November 19, so there are two versions from that day. With the time zone `Europe/Berlin`, both are from November 19. Once they are more than a day old, they share the slot of that day, and `auto` keeps only the one from 00:30. In UTC, 00:30 in Berlin is 23:30 on November 18, so the two versions are on different days, and `auto` keeps both.
+
+To set the time zone with OpenCloud Compose, add `TZ` to the same file as the strategy, see [With OpenCloud Compose](#with-opencloud-compose):
+
+```yaml
+services:
+  opencloud:
+    environment:
+      STORAGE_USERS_REVISIONS_CLEANUP_STRATEGY: '7d, auto, 90d'
+      TZ: 'Europe/Berlin'
+```
+
+In other installations, set `TZ=Europe/Berlin` in the same way as the strategy, see [With Other Installations](#with-other-installations). On a server whose system time zone is already the right one, you don't need `TZ`. To use UTC on a server with another time zone, set `TZ=UTC`.
+
+:::note
+Run the [cleanup command](../../maintenance/maintenance-commands.md#clean-up-old-file-versions) with the same time zone as OpenCloud. Otherwise, it puts versions into other slots than OpenCloud, and deletes other versions than OpenCloud would. `docker compose exec` runs the command with the environment of the container, so it gets the same `TZ`. Without containers, load the same environment file for the command as for OpenCloud.
+:::
 
 ## Trying Out a Strategy
 
