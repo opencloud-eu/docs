@@ -22,7 +22,7 @@ To rename a file or folder in the OpenCloud Android App:
 
 <img src={require("../img/files-and-folders/rename-android/enter-rename.png").default} alt="Enter the new name" width="180" height="400" loading="lazy" decoding="async"/>
 
-- Tap "OK"to apply the changes
+- Tap "OK" to apply the changes
 
 <img src={require("../img/files-and-folders/rename-android/tap-ok.png").default} alt="Tap OK" width="180" height="400" loading="lazy" decoding="async"/>
 <img src={require("../img/files-and-folders/rename-android/new-name-applied.png").default} alt="New applied name" width="180" height="400" loading="lazy" decoding="async"/>
