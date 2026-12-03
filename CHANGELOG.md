@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-12-02
+## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-12-03
 
 ### ❤️ Thanks to all contributors! ❤️
 
@@ -12,10 +12,13 @@
 
 ### 👤 User Documentation
 
+- add info about locked files in the common issues part [[#800](https://github.com/opencloud-eu/docs/pull/800)]
 - change the structure in user/files-and-folders [[#1407](https://github.com/opencloud-eu/docs/pull/1407)]
 
 ### 📦️ Build&Tools
 
+- Update docs [[#1424](https://github.com/opencloud-eu/docs/pull/1424)]
+- Update docs [[#1422](https://github.com/opencloud-eu/docs/pull/1422)]
 - chore(deps-dev): bump @types/react from 19.3.0 to 19.3.3 [[#1419](https://github.com/opencloud-eu/docs/pull/1419)]
 - chore(deps-dev): bump likec4 from 1.61.0 to 1.61.1 [[#1418](https://github.com/opencloud-eu/docs/pull/1418)]
 - Update docs [[#1420](https://github.com/opencloud-eu/docs/pull/1420)]
