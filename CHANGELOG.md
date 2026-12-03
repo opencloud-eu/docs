@@ -14,6 +14,7 @@
 
 ### 👤 User Documentation
 
+- split multi-topic pages in user/ios-app [[#1409](https://github.com/opencloud-eu/docs/pull/1409)]
 - split multi-topic pages in user/android-app [[#1408](https://github.com/opencloud-eu/docs/pull/1408)]
 - Capitalization of titles [[#1423](https://github.com/opencloud-eu/docs/pull/1423)]
 - add info about locked files in the common issues part [[#800](https://github.com/opencloud-eu/docs/pull/800)]
