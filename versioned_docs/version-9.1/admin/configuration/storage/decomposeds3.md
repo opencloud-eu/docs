@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 id: storage-decomposeds3
-title: 'Decomposeds3'
+title: 'DecomposedS3'
 description: Decomposeds3 Storage Driver
 draft: false
 ---

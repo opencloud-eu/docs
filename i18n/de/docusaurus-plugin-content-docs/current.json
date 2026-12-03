@@ -7,9 +7,9 @@
     "message": "Verwalten von Dateien und Ordnern",
     "description": "The label for category 'Manage Files and Folders' in sidebar 'user'"
   },
-  "sidebar.user.category.Working in teams with Spaces": {
+  "sidebar.user.category.Working in Teams with Spaces": {
     "message": "Arbeiten im Team mit Spaces",
-    "description": "The label for category 'Working in teams with Spaces' in sidebar 'user'"
+    "description": "The label for category 'Working in Teams with Spaces' in sidebar 'user'"
   },
   "sidebar.user.category.User Interface and Navigation": {
     "message": "Benutzeroberfläche und Navigation",
@@ -67,9 +67,9 @@
     "message": "OpenCloud iOS App",
     "description": "The label for category 'OpenCloud iOS App' in sidebar 'user'"
   },
-  "sidebar.user.category.Common functionality": {
+  "sidebar.user.category.Common Functionality": {
     "message": "Allgemeine Funktionen",
-    "description": "The label for category 'Common functionality' in sidebar 'user'"
+    "description": "The label for category 'Common Functionality' in sidebar 'user'"
   },
   "sidebar.admin.category.Container": {
     "message": "Container",
@@ -95,13 +95,13 @@
     "message": "OpenCloud Desktop Client for Windows.",
     "description": "The generated-index page description for category 'Desktop Client for Windows' in sidebar 'user'"
   },
-  "sidebar.user.category.Desktop Client for MacOS": {
+  "sidebar.user.category.Desktop Client for macOS": {
     "message": "Desktop Client for MacOS",
-    "description": "The label for category 'Desktop Client for MacOS' in sidebar 'user'"
+    "description": "The label for category 'Desktop Client for macOS' in sidebar 'user'"
   },
-  "sidebar.user.category.Desktop Client for MacOS.link.generated-index.description": {
+  "sidebar.user.category.Desktop Client for macOS.link.generated-index.description": {
     "message": "OpenCloud Desktop Client for MacOS.",
-    "description": "The generated-index page description for category 'Desktop Client for MacOS' in sidebar 'user'"
+    "description": "The generated-index page description for category 'Desktop Client for macOS' in sidebar 'user'"
   },
   "sidebar.user.category.Desktop Client for Linux": {
     "message": "Desktop Client for Linux",
@@ -111,9 +111,9 @@
     "message": "OpenCloud Desktop Client for Linux.",
     "description": "The generated-index page description for category 'Desktop Client for Linux' in sidebar 'user'"
   },
-  "sidebar.user.category.Common functionality.link.generated-index.description": {
+  "sidebar.user.category.Common Functionality.link.generated-index.description": {
     "message": "Common functionalities for the OpenCloud Desktop Client.",
-    "description": "The generated-index page description for category 'Common functionality' in sidebar 'user'"
+    "description": "The generated-index page description for category 'Common Functionality' in sidebar 'user'"
   },
   "sidebar.user.category.ios-general": {
     "message": "Allgemein",
@@ -367,9 +367,9 @@
     "message": "✅ Testing",
     "description": "The generated-index page description for category 'Testing' in sidebar 'dev'"
   },
-  "sidebar.user.category.Share files and folders": {
+  "sidebar.user.category.Share Files and Folders": {
     "message": "Dateien und Ordner teilen",
-    "description": "The label for category 'Share files and folders' in sidebar 'user'"
+    "description": "The label for category 'Share Files and Folders' in sidebar 'user'"
   },
   "sidebar.admin.category.Docker Compose": {
     "message": "Docker Compose",

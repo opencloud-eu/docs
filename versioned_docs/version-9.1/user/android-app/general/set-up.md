@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: set-up
-title: Set up OpenCloud Android app
+title: Set Up OpenCloud Android App
 description: Set up OpenCloud Android app
 draft: false
 ---

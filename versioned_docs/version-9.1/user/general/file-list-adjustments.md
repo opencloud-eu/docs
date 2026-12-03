@@ -1,7 +1,7 @@
 ---
 sidebar_position: 30
 id: customization-file-list
-title: Customize the file list
+title: Customize the File List
 description: Customize how files and folders are displayed in OpenCloud
 draft: false
 ---
