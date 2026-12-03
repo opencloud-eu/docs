@@ -8,10 +8,13 @@
 
 ### 👷 Admin Documentation
 
+- refining [[#1421](https://github.com/opencloud-eu/docs/pull/1421)]
+- add missing index pages [[#1415](https://github.com/opencloud-eu/docs/pull/1415)]
 - add requirements for the clients [[#1209](https://github.com/opencloud-eu/docs/pull/1209)]
 
 ### 👤 User Documentation
 
+- Capitalization of titles [[#1423](https://github.com/opencloud-eu/docs/pull/1423)]
 - add info about locked files in the common issues part [[#800](https://github.com/opencloud-eu/docs/pull/800)]
 - change the structure in user/files-and-folders [[#1407](https://github.com/opencloud-eu/docs/pull/1407)]
 
