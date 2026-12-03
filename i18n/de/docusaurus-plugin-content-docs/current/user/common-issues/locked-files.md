@@ -57,9 +57,9 @@ Wann eine Sperre aufgehoben wird, hängt von ihrer Ursache ab.
 
 ### Office-Bearbeitung
 
-- Die Sperre wird aufgehoben, wenn der letzte Benutzer das Dokument oder den Browser-Tab schließt.
-- Solange das Dokument geöffnet ist, erneuert die Office-Anwendung die Sperre regelmäßig. Die Sperre bleibt daher aktiv, solange jemand an dem Dokument arbeitet.
-- Wenn die Bearbeitungssitzung nicht sauber beendet wird, zum Beispiel weil der Browser abgestürzt ist oder die Netzwerkverbindung unterbrochen wurde, läuft die Sperre spätestens nach 30 Minuten automatisch ab.
+- Wenn der letzte Benutzer das Dokument oder den Browser-Tab schließt, hebt die Office-Anwendung die Sperre normalerweise auf.
+- Solange das Dokument geöffnet ist, erneuert die Office-Anwendung die Sperre regelmäßig.
+- Wenn die Anwendung die Sperre weder erneuert noch aufhebt, etwa nach einem Browserabsturz oder bei einer unterbrochenen Netzwerkverbindung, läuft sie 30 Minuten nach dem letzten Setzen oder Erneuern ab.
 
 ### Verarbeitung nach dem Upload
 
@@ -100,15 +100,11 @@ In vielen Fällen ist eine Sperre nur vorübergehend. Benutzer können:
 6. die Office-Datei schließen und erneut öffnen
 7. die Datei erneut hochladen, wenn ein Upload fehlt oder Änderungen nach dem Upload nicht gespeichert wurden
 
-Office-Dateien werden spätestens nach 30 Minuten automatisch freigegeben, auch wenn eine Bearbeitungssitzung nicht sauber beendet wurde.
-
-Wenn die Datei dauerhaft gesperrt bleibt, sollte ein Administrator die Ursache prüfen.
-
 ## Wann sollte ein Administrator prüfen?
 
 Ein Administrator sollte prüfen, wenn:
 
-- eine Office-Datei mehr als 30 Minuten, nachdem alle Benutzer sie geschlossen haben, noch gesperrt ist
+- eine Office-Datei nach dem Schließen durch alle Benutzer weiterhin gesperrt ist, obwohl die Sperre bereits abgelaufen sein sollte
 - eine hochgeladene Datei im Verarbeitungsstatus bleibt
 - Uploads wieder verschwinden oder Änderungen nach dem Upload zurückgesetzt werden
 - mehrere Dateien betroffen sind

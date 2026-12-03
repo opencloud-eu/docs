@@ -57,9 +57,9 @@ When a lock is released depends on its cause.
 
 ### Office editing
 
-- The lock is released when the last user closes the document or the browser tab.
-- While the document is open, the Office app renews the lock regularly. The lock therefore stays active as long as someone is working on the document.
-- If the editing session does not end cleanly, for example because the browser crashed or the network connection was lost, the lock expires automatically after 30 minutes at the latest.
+- When the last user closes the document or the browser tab, the Office app normally releases the lock.
+- While the document is open, the Office app renews the lock regularly.
+- If the app stops renewing the lock without releasing it, for example after a browser crash or a network interruption, the lock expires 30 minutes after it was last set or renewed.
 
 ### Processing after upload
 
@@ -98,15 +98,11 @@ In many cases the lock is temporary. Users can:
 6. close the Office file and open it again
 7. upload the file again if an upload is missing or changes were not saved after the upload
 
-Office files are unlocked automatically after 30 minutes at the latest, even if an editing session was not closed cleanly.
-
-If the file stays locked for a longer time, an administrator should check the cause.
-
 ## When should an admin check?
 
 An administrator should check when:
 
-- an Office file is still locked more than 30 minutes after all users have closed it
+- an Office file is still locked after all users have closed it and the lock should have expired
 - an uploaded file stays in the processing state
 - uploads disappear again or changes are reverted after the upload
 - several files are affected
