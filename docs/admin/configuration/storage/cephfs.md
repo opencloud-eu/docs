@@ -2,6 +2,6 @@
 sidebar_position: 3
 id: storage-cephfs
 title: 'CephFS'
-description: CephsFS
+description: CephFS
 draft: true
 ---
