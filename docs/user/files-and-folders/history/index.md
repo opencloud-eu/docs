@@ -1,11 +1,11 @@
 ---
 sidebar_position: 0
 id: files-and-folders-history
-title: 'History and Activity'
-description: 'Review file versions and activities in OpenCloud'
+title: 'History'
+description: 'Trace the history of files and folders in OpenCloud with versions and activities'
 ---
 
-# History and Activity
+# History
 
 Understand how your files have changed over time.  
 This section shows you how to open and restore earlier versions of a file and how to see which actions were performed on a file or folder and by whom.

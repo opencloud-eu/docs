@@ -1,11 +1,11 @@
 ---
 sidebar_position: 0
 id: files-and-folders-history
-title: 'Verlauf und Aktivitäten'
-description: 'Dateiversionen und Aktivitäten in OpenCloud nachvollziehen'
+title: 'Verlauf'
+description: 'Den Verlauf von Dateien und Ordnern in OpenCloud mit Versionen und Aktivitäten nachvollziehen'
 ---
 
-# Verlauf und Aktivitäten
+# Verlauf
 
 Verstehen Sie, wie sich Ihre Dateien im Laufe der Zeit verändert haben.  
 In diesem Abschnitt erfahren Sie, wie Sie frühere Versionen einer Datei öffnen und wiederherstellen und wie Sie sehen, welche Aktionen an einer Datei oder einem Ordner ausgeführt wurden und von wem.

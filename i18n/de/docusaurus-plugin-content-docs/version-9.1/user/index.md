@@ -34,7 +34,7 @@ Je nach Arbeitsweise können Sie OpenCloud auf unterschiedliche Weise nutzen:
 
 - Die [Android App](./android-app/) bietet bequemen Zugriff auf Dateien und wichtige Aktionen unterwegs.
 
-- Die [Collabora Online-Integration](./collabora) ermöglicht das Bearbeiten von Office-Dokumenten direkt im Browser und die Zusammenarbeit in Echtzeit.
+- Die [Collabora Online-Integration](./files-and-folders/editors/collabora.md) ermöglicht das Bearbeiten von Office-Dokumenten direkt im Browser und die Zusammenarbeit in Echtzeit.
 
 Jeder Client und jede Integration ist für einen bestimmten Anwendungsfall ausgelegt: der Web Client für den umfangreichen Zugriff im Browser, der Desktop Client für die lokale Synchronisierung, die mobilen Apps für den Zugriff unterwegs und Collabora für die Dokumentbearbeitung im Browser.
 
@@ -72,7 +72,7 @@ Diese Dokumentation ist versioniert, damit Sie die Informationen passend zu Ihre
 - [Benutzeroberfläche und Navigation](./general/)  
   Hier lernen Sie den Web Client kennen, passen Kontoeinstellungen an und verändern die Darstellung.
 
-- [Collabora Online](./collabora)  
+- [Collabora Online](./files-and-folders/editors/collabora.md)  
   Hier erfahren Sie, wie Sie Dokumente direkt im Browser bearbeiten.
 
 - [Dateien und Ordner verwalten](./files-and-folders/)  
