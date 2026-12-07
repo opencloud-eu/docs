@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 id: user-roles
-title: User roles in OpenCloud
+title: User Roles in OpenCloud
 description: User roles in OpenCloud
 draft: false
 ---

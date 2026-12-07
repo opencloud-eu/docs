@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 id: multiple-accounts
-title: Set up multiple accounts
+title: Set Up Multiple Accounts
 description: Using multiple Accounts in OpenCloud Desktop
 draft: false
 ---

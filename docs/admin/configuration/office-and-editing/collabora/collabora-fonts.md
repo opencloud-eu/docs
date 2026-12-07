@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 id: collabora-fonts
-title: Collabora additional fonts
+title: Collabora Additional Fonts
 description: How to add additional fonts to Collabora
 draft: false
 ---

@@ -1,12 +1,12 @@
 ---
 sidebar_position: 10
 id: installation
-title: Install OpenCloud Android app
+title: Install OpenCloud Android App
 description: Install OpenCloud Android app
 draft: false
 ---
 
-# Install OpenCloud Android app
+# Install OpenCloud Android App
 
 Tutorial how to install the OpenCloud Android App.
 

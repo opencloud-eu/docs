@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 id: euro-office
-title: Euro Office
+title: Euro-Office
 description: Community supported Euro-Office setup for OpenCloud.
 draft: false
 ---

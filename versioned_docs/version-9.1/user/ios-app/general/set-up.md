@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: set-up
-title: Set up OpenCloud iOS App
+title: Set Up OpenCloud iOS App
 description: Setting up your OpenCloud Account
 draft: false
 ---
