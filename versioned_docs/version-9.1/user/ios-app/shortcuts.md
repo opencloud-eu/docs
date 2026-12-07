@@ -1,12 +1,12 @@
 ---
 sidebar_position: 50
 id: shortcuts
-title: Shortcut in the OpenCloud iOS app
+title: Shortcut in the OpenCloud iOS App
 description: Shortcuts in OpenCloud iOS app
 draft: false
 ---
 
-# Shortcut in the OpenCloud iOS app
+# Shortcut in the OpenCloud iOS App
 
 Here we show you how to create shortcuts in the iOS app
 

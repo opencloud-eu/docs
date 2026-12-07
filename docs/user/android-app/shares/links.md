@@ -1,7 +1,7 @@
 ---
 sidebar_position: 20
 id: links
-title: Share via link
+title: Share via Link
 description: Share via link
 draft: false
 ---

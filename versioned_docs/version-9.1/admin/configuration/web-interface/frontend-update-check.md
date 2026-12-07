@@ -1,7 +1,7 @@
 ---
 sidebar_position: 4
 id: frontend-check-updates
-title: Frontend Update check
+title: Frontend Update Check
 description: How to disable the frontend check for updates in OpenCloud.
 draft: false
 ---

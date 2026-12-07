@@ -26,6 +26,8 @@
 |`OC_EVENTS_AUTH_PASSWORD`<br/>`SEARCH_EVENTS_AUTH_PASSWORD`| 1.0.0 |string|`The password to authenticate with the events broker. The events broker is the OpenCloud service which receives and delivers events between the services.`|`""`|
 |`SEARCH_EVENTS_MAX_ACK_PENDING`| 4.0.0 |int|`The maximum number of unacknowledged messages. This is used to limit the number of messages that can be in flight at the same time.`|`"1000"`|
 |`SEARCH_EVENTS_ACK_WAIT`| 4.0.0 |Duration|`The time to wait for an ack before the message is redelivered. This is used to ensure that messages are not lost if the consumer crashes.`|`"1m0s"`|
+|`SEARCH_EVENTS_INDEX_RETRY_DELAY`| next |Duration|`The time to wait before an event is delivered again when tika was unreachable while indexing a space. Given as a duration, e.g. '2m' for two minutes.`|`"2m0s"`|
+|`SEARCH_EVENTS_INDEX_MAX_RUNS`| next |uint64|`The maximum number of times an event is delivered to index a space while tika is unreachable. A value below 2 means that the event is not delivered again. After the last run the event is acknowledged, the files that could not be extracted stay indexed by name only and the command 'opencloud search index' indexes them once tika is back.`|`"5"`|
 |`SEARCH_ENGINE_TYPE`| 1.0.0 |string|`Defines which search engine to use. Defaults to 'bleve'. Supported values are: 'bleve'.`|`"bleve"`|
 |`SEARCH_ENGINE_BLEVE_DATA_PATH`| 1.0.0 |string|`The directory where the filesystem will store search data. If not defined, the root directory derives from $OC_BASE_DATA_PATH/search.`|`"/var/lib/opencloud/search"`|
 |`SEARCH_ENGINE_OPEN_SEARCH_CLIENT_ADDRESSES`| 4.0.0 |[]string|`The addresses of the OpenSearch nodes..`|`"[]"`|
@@ -46,7 +48,7 @@
 |`SEARCH_ENGINE_OPEN_SEARCH_RESOURCE_INDEX_NAME`| 4.0.0 |string|`The base name of the OpenSearch index for resources. The running index is suffixed with the current schema version.`|`"opencloud-resource"`|
 |`SEARCH_EXTRACTOR_TYPE`| 1.0.0 |string|`Defines the content extraction engine. Defaults to 'basic'. Supported values are: 'basic' and 'tika'.`|`"basic"`|
 |`OC_INSECURE`<br/>`SEARCH_EXTRACTOR_CS3SOURCE_INSECURE`| 1.0.0 |bool|`Ignore untrusted SSL certificates when connecting to the CS3 source.`|`"false"`|
-|`SEARCH_EXTRACTOR_TIKA_TIKA_URL`| 1.0.0 |string|`URL of the tika server.`|`"http://127.0.0.1:9998"`|
+|`OC_TIKA_URL`<br/>`SEARCH_EXTRACTOR_TIKA_TIKA_URL`| 1.0.0 |string|`URL of the tika server.`|`"http://127.0.0.1:9998"`|
 |`SEARCH_EXTRACTOR_TIKA_CLEAN_STOP_WORDS`| 1.0.0 |bool|`Defines if stop words should be cleaned or not. See the documentation for more details.`|`"false"`|
 |`SEARCH_EXTRACTOR_TIKA_TIMEOUT`| next |Duration|`The time one content extraction may take, from downloading the file to the answer of Tika. An extraction that takes longer counts as a failure of the file. 0 disables the limit. See the documentation for more details.`|`"5m0s"`|
 |`SEARCH_CONTENT_EXTRACTION_SIZE_LIMIT`| 1.0.0 |uint64|`Maximum file size in bytes that is allowed for content extraction. Of a larger file only the metadata is extracted, from its first bytes up to this size.`|`"20971520"`|

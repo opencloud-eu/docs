@@ -4,6 +4,7 @@ id: migrate
 title: Migrate
 description: Guide to migrating data using rclone.
 draft: false
+toc_max_heading_level: 2
 ---
 
 import Tabs from '@theme/Tabs'
@@ -15,12 +16,12 @@ Migrate Personal Space Data to OpenCloud Using rclone
 
 This guide will help you migrate personal space data from `NextCloud` and `oCIS` to `OpenCloud` using `rclone`. Follow these steps carefully to ensure a smooth migration!
 
-## Generate users token using CLI or API
+## Generate User Tokens using CLI or API
 
 <Tabs>
 <TabItem value="opencloud" label="OpenCloud">
 
-## Run OpenCloud with the following configuration
+### Run OpenCloud with the following configuration
 
 Modify `.env` file:
 
@@ -48,7 +49,7 @@ Generate an authentication token for a user (e.g., `alan`) with expiration (`h`,
 opencloud auth-app create --user-name=alan --expiration=72h
 ```
 
-## Generate user token using API
+### Generate user token using API
 
 Requires additional configuration! Start the server with:
 
@@ -80,7 +81,7 @@ Enable `auth-app` service:
 PROXY_ENABLE_APP_AUTH="true"
 ```
 
-## Generate user token using CLI
+### Generate user token using CLI
 
 Access the oCIS container:
 
@@ -94,7 +95,7 @@ Generate an authentication token for a user (e.g., `einstein`) with expiration (
 ocis auth-app create --user-name=einstein --expiration=72h
 ```
 
-## Generate user token using API
+### Generate user token using API
 
 Requires additional configuration! Start the server with:
 

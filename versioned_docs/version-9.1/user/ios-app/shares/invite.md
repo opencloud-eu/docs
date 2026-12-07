@@ -1,7 +1,7 @@
 ---
 sidebar_position: 10
 id: invite
-title: Invite to share
+title: Invite to Share
 description: Invite to share
 draft: false
 ---

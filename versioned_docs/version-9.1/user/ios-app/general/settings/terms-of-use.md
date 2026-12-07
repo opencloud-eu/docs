@@ -1,11 +1,11 @@
 ---
 sidebar_position: 100
-title: Terms Of Use
+title: Terms of Use
 description: Open the OpenCloud Terms of Use directly from the iOS app.
 draft: false
 ---
 
-# Terms Of Use
+# Terms of Use
 
 The **Terms Of Use** section provides quick access to the OpenCloud Terms of Use in your device's default web browser.
 

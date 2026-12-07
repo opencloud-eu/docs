@@ -190,7 +190,7 @@ oidc:
     store: memory
     addresses:
     - 127.0.0.1:9233
-    database: cache-userinfo
+    database: cache-oidc-tokens
     table: ""
     ttl: 10s
     disable_persistence: false
@@ -199,6 +199,7 @@ oidc:
     enable_tls: false
     tls_insecure: false
     tls_root_ca_certificate: ""
+  max_access_token_lifetime: 24h0m0s
   jwks:
     refresh_interval: 60
     refresh_timeout: 10
