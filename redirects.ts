@@ -299,5 +299,78 @@ export const redirects = [
         to: '/docs/admin/configuration/integrations/thumbnailer',
         from: ['/docs/admin/configuration/thumbnailer'],
     },
+    // user/spaces was grouped into topic sub-folders
+    {
+        to: '/docs/next/user/spaces/understanding-spaces/best-practice',
+        from: ['/docs/next/user/spaces/best-practice'],
+    },
+    {
+        to: '/docs/next/user/spaces/understanding-spaces/why-spaces',
+        from: ['/docs/next/user/spaces/why-spaces'],
+    },
+    {
+        to: '/docs/next/user/spaces/manage-spaces/add-members',
+        from: ['/docs/next/user/spaces/add-members'],
+    },
+    {
+        to: '/docs/next/user/spaces/manage-spaces/rename',
+        from: ['/docs/next/user/spaces/rename'],
+    },
+    {
+        to: '/docs/next/user/spaces/manage-spaces/create',
+        from: ['/docs/next/user/spaces/create'],
+    },
+    {
+        to: '/docs/next/user/spaces/manage-spaces/delete',
+        from: ['/docs/next/user/spaces/delete'],
+    },
+    {
+        to: '/docs/next/user/spaces/manage-spaces/disable-enable',
+        from: ['/docs/next/user/spaces/disable-enable'],
+    },
+    {
+        to: '/docs/next/user/spaces/manage-spaces/space-quota',
+        from: ['/docs/next/user/spaces/space-quota'],
+    },
+    {
+        to: '/docs/next/user/spaces/manage-spaces/customize',
+        from: ['/docs/next/user/spaces/customize'],
+    },
+    {
+        to: '/docs/user/spaces/understanding-spaces/best-practice',
+        from: ['/docs/user/spaces/best-practice'],
+    },
+    {
+        to: '/docs/user/spaces/understanding-spaces/why-spaces',
+        from: ['/docs/user/spaces/why-spaces'],
+    },
+    {
+        to: '/docs/user/spaces/manage-spaces/add-members',
+        from: ['/docs/user/spaces/add-members'],
+    },
+    {
+        to: '/docs/user/spaces/manage-spaces/rename',
+        from: ['/docs/user/spaces/rename'],
+    },
+    {
+        to: '/docs/user/spaces/manage-spaces/create',
+        from: ['/docs/user/spaces/create'],
+    },
+    {
+        to: '/docs/user/spaces/manage-spaces/delete',
+        from: ['/docs/user/spaces/delete'],
+    },
+    {
+        to: '/docs/user/spaces/manage-spaces/disable-enable',
+        from: ['/docs/user/spaces/disable-enable'],
+    },
+    {
+        to: '/docs/user/spaces/manage-spaces/space-quota',
+        from: ['/docs/user/spaces/space-quota'],
+    },
+    {
+        to: '/docs/user/spaces/manage-spaces/customize',
+        from: ['/docs/user/spaces/customize'],
+    },
     // Add more redirects here as needed
 ];
