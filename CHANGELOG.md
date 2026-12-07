@@ -1,10 +1,14 @@
 # Changelog
 
-## [3.64.1](https://github.com/opencloud-eu/docs/releases/tag/3.64.1) - 2026-12-07
+## [3.65.0](https://github.com/opencloud-eu/docs/releases/tag/3.65.0) - 2026-12-07
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@openclouders
+@openclouders, @pbleser-oc
+
+### 👷 Admin Documentation
+
+- docs(admin): a revision cleanup strategy per type of space [[#1403](https://github.com/opencloud-eu/docs/pull/1403)]
 
 ### 📦️ Build&Tools
 
