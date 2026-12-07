@@ -4,11 +4,15 @@
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@openclouders, @pbleser-oc
+@Heiko-Pohl, @openclouders, @pbleser-oc
 
 ### 👷 Admin Documentation
 
 - docs(admin): a revision cleanup strategy per type of space [[#1403](https://github.com/opencloud-eu/docs/pull/1403)]
+
+### 👤 User Documentation
+
+- new grouping of tutorials [[#1416](https://github.com/opencloud-eu/docs/pull/1416)]
 
 ### 📦️ Build&Tools
 
