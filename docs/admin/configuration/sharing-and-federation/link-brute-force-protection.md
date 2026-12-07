@@ -36,8 +36,8 @@ Create `custom/public-link-protection.yml` in your `opencloud-compose` directory
 services:
   opencloud:
     environment:
-      STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS: "${STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS:-5}"
-      STORAGE_PUBLICLINK_BRUTE_FORCE_TIME_GAP: "${STORAGE_PUBLICLINK_BRUTE_FORCE_TIME_GAP:-1h}"
+      STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS: '${STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS:-5}'
+      STORAGE_PUBLICLINK_BRUTE_FORCE_TIME_GAP: '${STORAGE_PUBLICLINK_BRUTE_FORCE_TIME_GAP:-1h}'
 ```
 
 In `.env`, append `:custom/public-link-protection.yml` to the existing `COMPOSE_FILE` value. Keep the Compose files already listed there.
