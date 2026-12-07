@@ -33,6 +33,8 @@ events:
   password: ""
   max_ack_pending: 1000
   ack_wait: 1m0s
+  index_retry_delay: 2m0s
+  index_max_runs: 5
 engine:
   type: bleve
   bleve:
