@@ -156,7 +156,7 @@ The command uses the configuration of the storage-users service, including the c
 docker compose exec opencloud opencloud storage-users revisions cleanup --all --dry-run
 ```
 
-`docker compose exec` runs the command with the environment variables of the container, so it gets the same settings as OpenCloud. Without containers, this isn't automatic. In particular, variables that you set with `Environment=` in a systemd unit only reach the OpenCloud service. A command that you run from a shell or from cron doesn't get them: it finds no strategy and stops with an error, and it doesn't see the settings of the file metadata cache either (see [Share the file metadata cache](#share-the-file-metadata-cache) below).
+`docker compose exec` runs the command with the environment variables of the container, so it gets the same settings as OpenCloud. That includes the time zone (`TZ`), which the command needs to decide like OpenCloud, see [Time Zone](../configuration/storage/revisions-cleanup.md#time-zone). Without containers, this isn't automatic. In particular, variables that you set with `Environment=` in a systemd unit only reach the OpenCloud service. A command that you run from a shell or from cron doesn't get them: it finds no strategy and stops with an error, and it doesn't see the settings of the file metadata cache either (see [Share the file metadata cache](#share-the-file-metadata-cache) below).
 
 On such a server, keep the settings in an environment file, for example `/etc/opencloud/opencloud.env`, and load it in the systemd unit with `EnvironmentFile=`:
 
