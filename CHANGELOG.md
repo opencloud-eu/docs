@@ -12,6 +12,7 @@
 
 ### 👤 User Documentation
 
+- move collabora to files and folders [[#1417](https://github.com/opencloud-eu/docs/pull/1417)]
 - new grouping of tutorials [[#1416](https://github.com/opencloud-eu/docs/pull/1416)]
 
 ### 📦️ Build&Tools
