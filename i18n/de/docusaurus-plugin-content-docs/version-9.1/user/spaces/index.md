@@ -11,7 +11,7 @@ Zugriff zu verwalten und Projekt- oder Teamdateien von persönlichen Daten zu tr
 
 ## In diesem Abschnitt
 
-- [Spaces verstehen](./understanding-spaces/index.md)  
+- [Über Spaces](./understanding-spaces/index.md)  
   Erfahren Sie, was Spaces sind und wie Sie sie organisieren.
 
 - [Spaces verwalten](./manage-spaces/index.md)  

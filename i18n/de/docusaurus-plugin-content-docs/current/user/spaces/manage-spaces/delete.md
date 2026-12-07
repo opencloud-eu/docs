@@ -1,7 +1,7 @@
 ---
 sidebar_position: 70
 id: delete
-title: Einen Space löschen
+title: Space löschen
 description: Einen Space in OpenCloud löschen
 draft: false
 ---
@@ -12,7 +12,7 @@ Bevor Sie einen Space löschen, muss er zuerst deaktiviert werden.
 
 ## Space zuerst deaktivieren
 
-- Folgen Sie der Anleitung unter [Einen Space deaktivieren und aktivieren](./enable-disable.md), um den Space vor dem Löschen zu deaktivieren.
+- Folgen Sie der Anleitung unter [Space deaktivieren und aktivieren](./enable-disable.md), um den Space vor dem Löschen zu deaktivieren.
 
 - Wenn der Space nach der Deaktivierung nicht mehr sichtbar ist, öffnen Sie oben rechts über das Zahnradsymbol die Anzeigeoptionen und aktivieren Sie „Deaktivierte Spaces anzeigen“.
 

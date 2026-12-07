@@ -8,7 +8,7 @@ description: 'Spaces in OpenCloud erstellen, konfigurieren und entfernen'
 # Spaces verwalten
 
 Richten Sie Spaces für Ihre Teams, Projekte oder Abteilungen ein und pflegen Sie sie.  
-Dieser Abschnitt folgt dem Lebenszyklus eines Space: vom Erstellen und Anpassen über das Hinzufügen von Mitgliedern und das Anpassen der Quota bis zum Deaktivieren und Löschen.
+Dieser Abschnitt folgt dem Lebenszyklus eines Space: vom Erstellen und Anpassen über das Verwalten von Mitgliedern und das Anpassen der Quota bis zum Deaktivieren und Löschen.
 
 ## In diesem Abschnitt
 
@@ -18,11 +18,11 @@ Dieser Abschnitt folgt dem Lebenszyklus eines Space: vom Erstellen und Anpassen 
 - [Space umbenennen](./rename.md)  
   Ändern Sie den Namen eines vorhandenen Space.
 
-- [Spaces anpassen](./customize.md)  
+- [Space anpassen](./customize.md)  
   Aktualisieren Sie Beschreibungen, Untertitel, Bilder und Symbole für einen Space.
 
-- [Mitglieder hinzufügen](./add-user.md)  
-  Laden Sie Personen in einen Space ein und vergeben Sie die passenden Berechtigungen.
+- [Space-Mitglieder verwalten](./add-user.md)  
+  Laden Sie Mitglieder ein, entfernen Sie sie oder ändern Sie ihre Rollen.
 
 - [Space-Quota bearbeiten](./quota.md)  
   Passen Sie die für einen Space verfügbare Speicherkapazität an.

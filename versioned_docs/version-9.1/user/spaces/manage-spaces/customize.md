@@ -1,7 +1,7 @@
 ---
 sidebar_position: 30
 id: customize
-title: Customize Spaces
+title: Customize a Space
 description: Customize a Space in OpenCloud
 draft: false
 ---

@@ -1,7 +1,7 @@
 ---
 sidebar_position: 60
 id: disable-enable
-title: Deaktivieren und Aktivieren eines Spaces
+title: Space deaktivieren und aktivieren
 description: Einen Space in OpenCloud deaktivieren und aktivieren
 draft: false
 ---

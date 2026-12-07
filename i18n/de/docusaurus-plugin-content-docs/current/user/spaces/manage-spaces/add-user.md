@@ -1,14 +1,14 @@
 ---
 sidebar_position: 40
 id: add-members
-title: Mitglieder hinzufügen
-description: Neue Mitglieder zu Ihrem Space in OpenCloud hinzufügen
+title: Space-Mitglieder verwalten
+description: Space-Mitglieder in OpenCloud hinzufügen, entfernen und ihre Rollen ändern
 draft: false
 ---
 
-# Neues Mitglied zu Ihrem Space in OpenCloud hinzufügen
+# Space-Mitglieder in OpenCloud verwalten
 
-Sie können ganz einfach neue Mitglieder einladen, um in Ihrem Space zusammenzuarbeiten, indem Sie die folgenden Schritte ausführen.
+Laden Sie Personen zur Zusammenarbeit in Ihren Space ein, ändern Sie ihre Rollen oder entziehen Sie ihnen den Zugriff.
 
 - Öffnen Sie das Space-Menü und wählen Sie „Mitglieder“ aus.
   <img src={require("./img/add-user/member-menu.png").default} alt="Mitglieder-Menü" width="1920" height="1080" loading="lazy" decoding="async"/>

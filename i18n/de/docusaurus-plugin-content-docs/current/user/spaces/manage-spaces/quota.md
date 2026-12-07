@@ -1,7 +1,7 @@
 ---
 sidebar_position: 50
 id: space-quota
-title: Space Quota
+title: Space-Quota bearbeiten
 description: Quota eines Spaces bearbeiten
 draft: false
 ---
