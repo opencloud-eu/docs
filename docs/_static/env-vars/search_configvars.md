@@ -26,6 +26,8 @@
 |`OC_EVENTS_AUTH_PASSWORD`<br/>`SEARCH_EVENTS_AUTH_PASSWORD`| 1.0.0 |string|`The password to authenticate with the events broker. The events broker is the OpenCloud service which receives and delivers events between the services.`|`""`|
 |`SEARCH_EVENTS_MAX_ACK_PENDING`| 4.0.0 |int|`The maximum number of unacknowledged messages. This is used to limit the number of messages that can be in flight at the same time.`|`"1000"`|
 |`SEARCH_EVENTS_ACK_WAIT`| 4.0.0 |Duration|`The time to wait for an ack before the message is redelivered. This is used to ensure that messages are not lost if the consumer crashes.`|`"1m0s"`|
+|`SEARCH_EVENTS_INDEX_RETRY_DELAY`| next |Duration|`The time to wait before an event is delivered again when tika was unreachable while indexing a space. Given as a duration, e.g. '2m' for two minutes.`|`"2m0s"`|
+|`SEARCH_EVENTS_INDEX_MAX_RUNS`| next |uint64|`The maximum number of times an event is delivered to index a space while tika is unreachable. A value below 2 means that the event is not delivered again. After the last run the event is acknowledged, the files that could not be extracted stay indexed by name only and the command 'opencloud search index' indexes them once tika is back.`|`"5"`|
 |`SEARCH_ENGINE_TYPE`| 1.0.0 |string|`Defines which search engine to use. Defaults to 'bleve'. Supported values are: 'bleve'.`|`"bleve"`|
 |`SEARCH_ENGINE_BLEVE_DATA_PATH`| 1.0.0 |string|`The directory where the filesystem will store search data. If not defined, the root directory derives from $OC_BASE_DATA_PATH/search.`|`"/var/lib/opencloud/search"`|
 |`SEARCH_ENGINE_OPEN_SEARCH_CLIENT_ADDRESSES`| 4.0.0 |[]string|`The addresses of the OpenSearch nodes..`|`"[]"`|
