@@ -28,7 +28,21 @@ Because a blocked link is blocked for everyone, someone who knows a link can loc
 
 ## Change the limit
 
-Add or adjust these variables in your `.env` file:
+With `opencloud-compose`, add the variables to the `opencloud` service's environment. Compose uses `.env` for variable substitution, so adding the values there alone won't pass them to the container.
+
+Create `custom/public-link-protection.yml` in your `opencloud-compose` directory:
+
+```yaml
+services:
+  opencloud:
+    environment:
+      STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS: "${STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS:-5}"
+      STORAGE_PUBLICLINK_BRUTE_FORCE_TIME_GAP: "${STORAGE_PUBLICLINK_BRUTE_FORCE_TIME_GAP:-1h}"
+```
+
+In `.env`, append `:custom/public-link-protection.yml` to the existing `COMPOSE_FILE` value. Keep the Compose files already listed there.
+
+Set the limit and time window in `.env` as needed. The overlay uses these defaults if you omit the variables:
 
 ```env
 STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS=5
@@ -45,9 +59,11 @@ STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS=10
 STORAGE_PUBLICLINK_BRUTE_FORCE_TIME_GAP=2h
 ```
 
+Run `docker compose up -d opencloud` to apply the changes. For other deployment methods, set these variables in the environment of the process that runs the `storage-publiclink` service.
+
 ## Disable the protection
 
-Set one of the two values to `0`:
+Set one of the two values to `0` and apply the change as described above:
 
 ```env
 STORAGE_PUBLICLINK_BRUTE_FORCE_MAX_ATTEMPTS=0
@@ -69,5 +85,7 @@ The store follows the shared `OC_PERSISTENT_STORE` settings, and can be configur
 STORAGE_PUBLICLINK_STORE=nats-js-kv
 STORAGE_PUBLICLINK_STORE_NODES=nats:9233
 ```
+
+With Compose, pass any store settings you use to the service through its `environment` section as well.
 
 All settings are listed in the [environment variables of the storage-publiclink service](../../../dev/server/services/storage-publiclink/env-vars.mdx).
