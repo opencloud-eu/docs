@@ -8,7 +8,7 @@
     "description": "The label for category 'Manage Files and Folders' in sidebar 'user'"
   },
   "sidebar.user.category.Working in Teams with Spaces": {
-    "message": "Arbeiten im Team mit Spaces",
+    "message": "Im Team mit Spaces arbeiten",
     "description": "The label for category 'Working in Teams with Spaces' in sidebar 'user'"
   },
   "sidebar.user.category.User Interface and Navigation": {
@@ -422,6 +422,14 @@
   "sidebar.dev.category.Viewer and editor apps": {
     "message": "Viewer- und Editor-Apps",
     "description": "The label for category 'Viewer and editor apps' in sidebar 'dev'"
+  },
+  "sidebar.user.category.About Spaces": {
+    "message": "Über Spaces",
+    "description": "The label for category 'About Spaces' in sidebar 'user'"
+  },
+  "sidebar.user.category.Manage Spaces": {
+    "message": "Spaces verwalten",
+    "description": "The label for category 'Manage Spaces' in sidebar 'user'"
   },
   "sidebar.user.category.Basics": {
     "message": "Grundlagen",

@@ -1,0 +1,8 @@
+{
+  "label": "Manage Spaces",
+  "position": 20,
+  "link": {
+    "type": "doc",
+    "id": "spaces-manage-spaces"
+  }
+}
