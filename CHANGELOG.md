@@ -18,6 +18,7 @@
 
 ### 📦️ Build&Tools
 
+- Update docs [[#1435](https://github.com/opencloud-eu/docs/pull/1435)]
 - chore(deps-dev): bump prettier from 3.10.1 to 3.10.2 [[#1434](https://github.com/opencloud-eu/docs/pull/1434)]
 - Update docs [[#1431](https://github.com/opencloud-eu/docs/pull/1431)]
 
