@@ -1,13 +1,24 @@
 # Changelog
 
+## [3.66.0](https://github.com/opencloud-eu/docs/releases/tag/3.66.0) - 2026-12-08
+
+### ❤️ Thanks to all contributors! ❤️
+
+@Svanvith
+
+### 👷 Admin Documentation
+
+- add versin 7.2 to LTS [[#1436](https://github.com/opencloud-eu/docs/pull/1436)]
+
 ## [3.65.0](https://github.com/opencloud-eu/docs/releases/tag/3.65.0) - 2026-12-08
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@Heiko-Pohl, @openclouders, @pbleser-oc
+@Heiko-Pohl, @Svanvith, @openclouders, @pbleser-oc
 
 ### 👷 Admin Documentation
 
+- add Outlook Add-in [[#1433](https://github.com/opencloud-eu/docs/pull/1433)]
 - docs(admin): the time zone of the revision cleanup [[#1425](https://github.com/opencloud-eu/docs/pull/1425)]
 - docs(admin): a revision cleanup strategy per type of space [[#1403](https://github.com/opencloud-eu/docs/pull/1403)]
 
