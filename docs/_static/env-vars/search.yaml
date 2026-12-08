@@ -66,6 +66,7 @@ extractor:
     clean_stop_words: false
     timeout: 5m0s
 content_extraction_size_limit: 20971520
+content_extraction_text_limit: 16777216
 batch_size: 50
 reindex_concurrency: 3
 query_template: ({{.QUERY}}) AND (NOT path:"./.space" AND NOT id:{{.SPACE_ROOT_PERSONAL}})
