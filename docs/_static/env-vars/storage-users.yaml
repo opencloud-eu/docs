@@ -193,6 +193,8 @@ id_cache:
   tls_root_ca_certificate: ""
 revisions_cleanup:
   strategy: disabled
+  strategy_personal: ""
+  strategy_project: ""
   async: true
   async_workers: 0
   async_queue_size: 0

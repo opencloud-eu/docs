@@ -14,8 +14,13 @@ Note that translations provided by the IDP service are not maintained via OpenCl
 
 ## Table of Contents
 
+* [Custom Assets](#custom-assets)
 * [Configuration](#configuration)
   * [Custom Clients](#custom-clients)
+
+## Custom Assets
+
+With `IDP_ASSET_PATH`, the IDP service serves the files of its login pages from a directory on the filesystem, and uses the built-in ones for the files that are missing there. Symlinks in that directory are handled as in the asset directories of the web service: relative symlinks that stay inside the directory work, symlinks that lead out of it and absolute symlinks are treated as missing files. See [Symlinks in the Asset Directories](https://github.com/opencloud-eu/opencloud/blob/main/services/web/README.md#symlinks-in-the-asset-directories) for details.
 
 ## Configuration
 

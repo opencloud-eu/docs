@@ -21,6 +21,7 @@ Required environment variables:
 * [Requirements](#requirements)
 * [WOPI Configuration](#wopi-configuration)
 * [Client Address](#client-address)
+* [Fonts](#fonts)
 * [Storing](#storing)
 
 ## Requirements
@@ -75,6 +76,10 @@ The application can be customized further by changing the `COLLABORATION_APP_*` 
 The WOPI requests reach the collaboration service either directly from your reverse proxy or through the proxy service. The collaboration service determines the client address in its access log itself, with `COLLABORATION_HTTP_TRUSTED_PROXIES` and `COLLABORATION_HTTP_CLIENT_IP_HEADER`. They work like `PROXY_TRUSTED_PROXIES` and `PROXY_CLIENT_IP_HEADER`, see [Trusted Reverse Proxies](https://github.com/opencloud-eu/opencloud/blob/main/services/proxy/README.md#trusted-reverse-proxies) in the proxy service.
 
 Behind the proxy service, the address of the proxy service must be trusted, which the default does when both run on the same host or in the same network. The proxy service passes the client address in `X-Forwarded-For` and in the header set in `PROXY_CLIENT_IP_HEADER`.
+
+## Fonts
+
+The fonts that administrators upload for the office applications are stored in `COLLABORATION_FONT_ASSET_PATH`, which is created at startup if it doesn't exist. Symlinks in that directory are handled as in the asset directories of the web service: relative symlinks that stay inside the directory work, symlinks that lead out of it and absolute symlinks are treated as missing fonts, and an upload never writes through them. Deleting a font that is a symlink removes the symlink, not its target. See [Symlinks in the Asset Directories](https://github.com/opencloud-eu/opencloud/blob/main/services/web/README.md#symlinks-in-the-asset-directories) for details.
 
 ## Storing
 
