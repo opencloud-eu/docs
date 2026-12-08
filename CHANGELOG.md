@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.65.0](https://github.com/opencloud-eu/docs/releases/tag/3.65.0) - 2026-12-08
+
+### ❤️ Thanks to all contributors! ❤️
+
+@Heiko-Pohl, @openclouders, @pbleser-oc
+
+### 👷 Admin Documentation
+
+- docs(admin): the time zone of the revision cleanup [[#1425](https://github.com/opencloud-eu/docs/pull/1425)]
+- docs(admin): a revision cleanup strategy per type of space [[#1403](https://github.com/opencloud-eu/docs/pull/1403)]
+
+### 👤 User Documentation
+
+- move collabora to files and folders [[#1417](https://github.com/opencloud-eu/docs/pull/1417)]
+- new grouping of tutorials [[#1416](https://github.com/opencloud-eu/docs/pull/1416)]
+
+### 📦️ Build&Tools
+
+- Update docs [[#1435](https://github.com/opencloud-eu/docs/pull/1435)]
+- chore(deps-dev): bump prettier from 3.10.1 to 3.10.2 [[#1434](https://github.com/opencloud-eu/docs/pull/1434)]
+- Update docs [[#1431](https://github.com/opencloud-eu/docs/pull/1431)]
+
 ## [3.64.0](https://github.com/opencloud-eu/docs/releases/tag/3.64.0) - 2026-12-03
 
 ### ❤️ Thanks to all contributors! ❤️
