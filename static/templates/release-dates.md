@@ -5,6 +5,7 @@ import TabItem from '@theme/TabItem';
   <TabItem value="rolling" label="Rolling" default>
     | Version | Release Date | Release Notes & Download|
     |:--------|:-------------|:--------------|
+    | v9.3.0 | 2026 December 8 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v9.3.0) |
     | v9.2.0 | 2026 November 17 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v9.2.0) |
     | v9.1.0 | 2026 November 11 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v9.1.0) |
     | v9.0.0 | 2026 October 27 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v9.0.0) |
@@ -45,6 +46,7 @@ import TabItem from '@theme/TabItem';
   <TabItem value="production " label="Production">
     | Version | Release Date | Release Notes & Download |
     |:--------|:-------------|:--------------|
+    | v9.1.2 | 2026 December 8 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v9.1.2) |
     | v9.1.1 | 2026 November 17 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v9.1.1) |
     | v7.2.6 | 2026 November 17 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v7.2.6) |
     | v7.2.5 | 2026 November 11 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v7.2.5) |
@@ -73,6 +75,10 @@ import TabItem from '@theme/TabItem';
   <TabItem value="lts" label="LTS">
     | Version | Release Date | Release Notes & Download |
     |:--------|:-------------|:--------------|
+    | v7.2.7 | 2026 December 8 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v7.2.7) |
+    | v7.2.6 | 2026 November 17 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v7.2.6) |
+    | v7.2.5 | 2026 November 11 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v7.2.5) |
+    | v4.0.11 | 2026 December 8 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v4.0.11) |
     | v4.0.10 | 2026 November 17 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v4.0.10) |
     | v4.0.9 | 2026 November 11 | [Details · Download](https://github.com/opencloud-eu/opencloud/releases/tag/v4.0.9) |
   </TabItem>
