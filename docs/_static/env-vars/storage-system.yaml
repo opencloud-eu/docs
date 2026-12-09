@@ -21,6 +21,7 @@ reva:
   tls:
     mode: ""
     cacert: ""
+    insecure: false
 system_user_id: ""
 system_user_api_key: ""
 skip_user_groups_in_token: false
