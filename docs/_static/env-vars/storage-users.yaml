@@ -64,6 +64,7 @@ reva:
   tls:
     mode: ""
     cacert: ""
+    insecure: false
 skip_user_groups_in_token: false
 graceful_shutdown_timeout: 30
 driver: posix
@@ -200,6 +201,18 @@ revisions_cleanup:
   async_queue_size: 0
   async_queue_full: drop
   async_queue_full_timeout: 5s
+  metrics:
+    remote_write_url: ""
+    remote_write_username: ""
+    remote_write_password: ""
+    remote_write_password_file: ""
+    remote_write_bearer_token: ""
+    remote_write_bearer_token_file: ""
+    remote_write_ca_file: ""
+    remote_write_insecure: false
+    job: opencloud-revisions-cleanup
+    instance: ""
+    file: ""
 mount_id: ""
 readonly: false
 upload_expiration: 86400

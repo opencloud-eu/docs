@@ -18,6 +18,7 @@ reva:
   tls:
     mode: ""
     cacert: ""
+    insecure: false
 skip_user_groups_in_token: false
 storage_provider:
   mount_id: 7993447f-687f-490d-875c-ac95e89a62a4

@@ -18,5 +18,6 @@ reva:
   tls:
     mode: ""
     cacert: ""
+    insecure: false
 skip_user_groups_in_token: false
 machine_auth_api_key: ""

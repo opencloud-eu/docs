@@ -64,6 +64,7 @@ reva:
   tls:
     mode: ""
     cacert: ""
+    insecure: false
 token_manager:
   jwt_secret: ""
 grpc_client_tls: null

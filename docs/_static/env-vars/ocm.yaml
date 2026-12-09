@@ -71,6 +71,7 @@ reva:
   tls:
     mode: ""
     cacert: ""
+    insecure: false
 ocmd:
   prefix: ocm
   expose_recipient_display_name: false

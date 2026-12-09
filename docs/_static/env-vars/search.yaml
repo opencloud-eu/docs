@@ -18,6 +18,7 @@ reva:
   tls:
     mode: ""
     cacert: ""
+    insecure: false
 grpc_client_tls: null
 events:
   disabled: false
