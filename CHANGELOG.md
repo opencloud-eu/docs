@@ -4,11 +4,15 @@
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@openclouders, @pbleser-oc
+@openclouders, @pbleser-oc, @schweigisito
 
 ### :octocat: Developer Documentation
 
 - Show X-Xss-Protection: 0 in the TUS upload examples [[#1440](https://github.com/opencloud-eu/docs/pull/1440)]
+
+### 👷 Admin Documentation
+
+- Add a user reporting page for the opencloud report command [[#1390](https://github.com/opencloud-eu/docs/pull/1390)]
 
 ### 📦️ Build&Tools
 
