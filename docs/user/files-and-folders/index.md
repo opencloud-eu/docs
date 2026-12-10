@@ -24,7 +24,7 @@ The guides are grouped by topic – from the basics to end-to-end encryption.
   View photos, videos, and README files in OpenCloud.
 
 - [Editors](./editors/index.md)  
-  Edit office documents with Collabora and Markdown files with the Markdown editor.
+  Edit office documents with Collabora, PDF documents with the PDF Viewer, and Markdown files with the Markdown editor.
 
 - [History](./history/index.md)  
   Trace how files and folders have changed: restore earlier versions and see who did what and when.

@@ -17,3 +17,7 @@ This section shows you how to preview photos and videos and how OpenCloud displa
 
 - [README files in folders](./readme-files.md)  
   Add a `README.md` file to a folder so OpenCloud displays it above the file list.
+
+:::tip
+PDF documents open in the PDF Viewer. There you can also fill in forms, sign, and annotate them. For details, see [Edit PDF Documents](../editors/pdf-editor.md).
+:::
