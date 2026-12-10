@@ -1,10 +1,14 @@
 # Changelog
 
-## [3.66.1](https://github.com/opencloud-eu/docs/releases/tag/3.66.1) - 2026-12-09
+## [3.67.0](https://github.com/opencloud-eu/docs/releases/tag/3.67.0) - 2026-12-10
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@openclouders
+@openclouders, @pbleser-oc
+
+### :octocat: Developer Documentation
+
+- Show X-Xss-Protection: 0 in the TUS upload examples [[#1440](https://github.com/opencloud-eu/docs/pull/1440)]
 
 ### 📦️ Build&Tools
 
