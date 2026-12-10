@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.67.0](https://github.com/opencloud-eu/docs/releases/tag/3.67.0) - 2026-12-10
+
+### ❤️ Thanks to all contributors! ❤️
+
+@Heiko-Pohl, @openclouders, @pbleser-oc, @schweigisito
+
+### :octocat: Developer Documentation
+
+- Show X-Xss-Protection: 0 in the TUS upload examples [[#1440](https://github.com/opencloud-eu/docs/pull/1440)]
+
+### 👷 Admin Documentation
+
+- Add a user reporting page for the opencloud report command [[#1390](https://github.com/opencloud-eu/docs/pull/1390)]
+
+### 👤 User Documentation
+
+- add pdf editor tutorial [[#1443](https://github.com/opencloud-eu/docs/pull/1443)]
+
+### 📦️ Build&Tools
+
+- Update docs [[#1442](https://github.com/opencloud-eu/docs/pull/1442)]
+- Update docs [[#1438](https://github.com/opencloud-eu/docs/pull/1438)]
+
 ## [3.66.0](https://github.com/opencloud-eu/docs/releases/tag/3.66.0) - 2026-12-08
 
 ### ❤️ Thanks to all contributors! ❤️
