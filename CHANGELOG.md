@@ -16,6 +16,7 @@
 
 ### 📦️ Build&Tools
 
+- Update docs [[#1442](https://github.com/opencloud-eu/docs/pull/1442)]
 - Update docs [[#1438](https://github.com/opencloud-eu/docs/pull/1438)]
 
 ## [3.66.0](https://github.com/opencloud-eu/docs/releases/tag/3.66.0) - 2026-12-08
