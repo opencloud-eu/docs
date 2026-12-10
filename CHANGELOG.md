@@ -4,7 +4,7 @@
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@openclouders, @pbleser-oc, @schweigisito
+@Heiko-Pohl, @openclouders, @pbleser-oc, @schweigisito
 
 ### :octocat: Developer Documentation
 
@@ -13,6 +13,10 @@
 ### 👷 Admin Documentation
 
 - Add a user reporting page for the opencloud report command [[#1390](https://github.com/opencloud-eu/docs/pull/1390)]
+
+### 👤 User Documentation
+
+- add pdf editor tutorial [[#1443](https://github.com/opencloud-eu/docs/pull/1443)]
 
 ### 📦️ Build&Tools
 
