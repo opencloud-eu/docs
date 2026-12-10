@@ -85,7 +85,7 @@ curl -ks -XPOST https://cloud.opencloud.test/remote.php/dav/spaces/8d72036d-14a5
 < X-Permitted-Cross-Domain-Policies: none
 < X-Request-Id: xxxxxxxxxxxxxxxxxxxxxx
 < X-Robots-Tag: none
-< X-Xss-Protection: 1; mode=block
+< X-Xss-Protection: 0
 <
 * Connection #0 to host localhost left intact
 ```
@@ -214,7 +214,7 @@ curl -ks -XPOST https://cloud.opencloud.test/remote.php/dav/spaces/\{space-id\} 
 < X-Permitted-Cross-Domain-Policies: none
 < X-Request-Id: xxxxxxxxxxxxxxxxxxxxxx
 < X-Robots-Tag: none
-< X-Xss-Protection: 1; mode=block
+< X-Xss-Protection: 0
 <
 * Connection #0 to host localhost left intact
 ```
