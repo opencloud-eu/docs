@@ -191,6 +191,10 @@ Enables secure collaboration between multiple OpenCloud instances, e.g., across 
 
 Through Collabora Online integration, office documents can be opened and collaboratively edited directly within the web interface—without local installation. Users can comment, co-edit in real time, and rely on full compatibility with Microsoft Office and OpenDocument formats.
 
+### PDF Editing
+
+With the built-in PDF Viewer, users can fill in forms, sign PDF documents, add text, highlights, drawings, images, and comments, and move or delete pages directly in the web interface. Changes are saved back to the same file in OpenCloud as a standard PDF, without downloading and uploading the document again. For details, see [Edit PDF Documents](../user/files-and-folders/editors/pdf-editor.md).
+
 ### Real-Time Editing
 
 Multiple users can work on the same files simultaneously. This covers office documents through Collabora Online as well as text files such as Markdown directly in the web interface. Changes sync immediately, while Collabora and Yjs handle concurrent edits through their respective synchronization mechanisms.
