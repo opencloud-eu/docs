@@ -20,6 +20,7 @@ reva:
     cacert: ""
     insecure: false
 grpc_client_tls: null
+grpc_client_options: null
 events:
   disabled: false
   endpoint: 127.0.0.1:9233

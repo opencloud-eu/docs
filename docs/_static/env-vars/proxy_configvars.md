@@ -4,7 +4,7 @@
 |---|---|---|---|:---|
 |`OC_LOG_LEVEL`<br/>`PROXY_LOG_LEVEL`| 1.0.0 |string|`The log level. Valid values are: 'panic', 'fatal', 'error', 'warn', 'info', 'debug', 'trace'.`|`"error"`|
 |`PROXY_DEBUG_ADDR`| 1.0.0 |string|`Bind address of the debug server, where metrics, health, config and debug endpoints will be exposed.`|`"127.0.0.1:9205"`|
-|`PROXY_DEBUG_TOKEN`| 1.0.0 |string|`Token to secure the metrics endpoint.`|`""`|
+|`PROXY_DEBUG_TOKEN`| 1.0.0 |string|`Token to secure the metrics and config endpoints.`|`""`|
 |`PROXY_DEBUG_PPROF`| 1.0.0 |bool|`Enables pprof, which can be used for profiling.`|`"false"`|
 |`PROXY_DEBUG_ZPAGES`| 1.0.0 |bool|`Enables zpages, which can be used for collecting and viewing in-memory traces.`|`"false"`|
 |`PROXY_HTTP_ADDR`| 1.0.0 |string|`The bind address of the HTTP service.`|`"0.0.0.0:9200"`|

@@ -29,6 +29,7 @@ store:
   tls_root_ca_certificate: ""
 reva_gateway: eu.opencloud.api.gateway
 grpc_client_tls: null
+grpc_client_options: null
 http:
   disabled: false
   addr: 127.0.0.1:9195

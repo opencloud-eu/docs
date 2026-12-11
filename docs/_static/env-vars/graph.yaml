@@ -68,6 +68,7 @@ reva:
 token_manager:
   jwt_secret: ""
 grpc_client_tls: null
+grpc_client_options: null
 application:
   id: ""
   displayname: OpenCloud

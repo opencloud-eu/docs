@@ -35,6 +35,10 @@ grpc_client_tls:
   mode: ""
   cacert: ""
   insecure: false
+grpc_client_options:
+  grpc_max_received_message_size: 0
+  grpc_client_keepalive_time: 0s
+  grpc_client_keepalive_timeout: 0s
 service_account:
   service_account_id: ""
   service_account_secret: ""
