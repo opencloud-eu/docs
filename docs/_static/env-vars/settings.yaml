@@ -36,6 +36,7 @@ grpc:
   addr: 127.0.0.1:9191
   tls: null
 grpc_client_tls: null
+grpc_client_options: null
 metadata_config:
   gateway_addr: eu.opencloud.api.storage-system
   storage_addr: eu.opencloud.api.storage-system

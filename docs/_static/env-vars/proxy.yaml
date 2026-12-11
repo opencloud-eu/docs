@@ -39,6 +39,7 @@ reva:
     cacert: ""
     insecure: false
 grpc_client_tls: null
+grpc_client_options: null
 role_quotas: {}
 policies:
 - name: default

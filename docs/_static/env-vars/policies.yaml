@@ -20,6 +20,7 @@ events:
   username: ""
   password: ""
 grpc_client_tls: null
+grpc_client_options: null
 loglevel: error
 engine:
   timeout: 10s

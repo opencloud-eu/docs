@@ -34,6 +34,7 @@ http:
     cert: ""
     key: ""
 grpc_client_tls: null
+grpc_client_options: null
 signing_keys:
   store: nats-js-kv
   addresses:
