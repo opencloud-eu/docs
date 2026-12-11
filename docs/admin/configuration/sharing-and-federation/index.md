@@ -16,6 +16,9 @@ This section explains how to configure password rules for public links, how to i
 - [Public links: password enforcement and policy](./link-password-policy.md)  
   Decide whether public links require a password and how strong that password must be.
 
+- [Public links: brute force protection](./link-brute-force-protection.md)  
+  Limit how many wrong passwords can be tried for a password protected public link.
+
 - [Guest Feature](./guest-feature.md)  
   Allow users to share files and folders with external people by email address, without an OpenCloud account.
 
