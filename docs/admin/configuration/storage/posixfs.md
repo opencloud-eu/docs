@@ -34,6 +34,8 @@ These conditions are automatically fulfilled as long as the root directory of th
 
 When OpenCloud starts up, it scans the assigned file system tree for newly added or modified files and directories. During this process, metadata is updated and internal caches are built accordingly. This is referred to as the _assimilation_ of new resources.
 
+Only regular files and directories are assimilated. Symbolic links, named pipes (FIFOs), sockets and device files in the tree are ignored: OpenCloud doesn't list them, and they don't count towards the size of their folder or space. If you replace a file that OpenCloud already knows, or a folder above it, with a symbolic link, OpenCloud doesn't follow the link either, so downloading that file fails.
+
 It is important to note that assimilation does not trigger post-upload checks, such as virus scanning. Since the files are already in their final location within the file system, such checks would be ineffective at this stage and are therefore skipped.
 
 However, indexing for the search service does take place for assimilated resources.
