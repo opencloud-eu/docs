@@ -224,11 +224,11 @@ Events of this feature have the type `client-reload`. Then send one with `opencl
 **No event after an update with several replicas:** the event is only sent when all running web replicas use the same configuration. Check that no old pod is still running, for example one stuck in `Terminating`. With the NATS command line tool (`nats`, for example from a `nats-box` container), you can see what is registered in the `web` bucket:
 
 ```bash
-nats kv ls web                                   # one key client-reload.replicas.<id> per running replica
-nats kv get web client-reload.replicas.<id>      # the fingerprint of that replica
+nats kv ls web                                   # one key client-reload.replicas.<host>-<suffix> per running replica
+nats kv get web client-reload.replicas.<id>      # its fingerprint, host name and start time
 nats kv get web client-reload.announced          # the fingerprint the clients were last told about
 ```
 
-Replicas with different fingerprints use different configurations. An entry of a replica that is gone disappears within 30 seconds.
+Replicas with different fingerprints use different configurations. The key starts with the host name of the replica, in Kubernetes the name of the pod, and the entry also holds its start time. Each web service logs its key at startup with the message `registered the web configuration of this replica`. An entry of a replica that is gone disappears within 30 seconds.
 
 **Users don't see changes until they reload:** check that SSE is not disabled, that the reverse proxy passes SSE connections, and that the web service logs no errors about the event bus.
