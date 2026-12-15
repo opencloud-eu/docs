@@ -59,6 +59,8 @@ For this, every replica registers its configuration in the NATS key-value store 
 | Replicas with different configurations keep running, for example an old pod that doesn't terminate | Not until it is gone                                             |
 | More replicas with the same configuration, for example when scaling out                            | Never, nothing has changed                                       |
 
+A browser that reloaded the page after the change already has the new state: it isn't asked to reload again when the event arrives, and a forced reload from this check skips it. A reload sent with `opencloud web reload-clients` reaches every browser.
+
 ### Clients that miss an event
 
 Events sent while a client has no SSE connection are lost, for example while the proxy or the sse service restarts. When the connection is back, the client loads `config.json` again and catches up with changes of the options, the banner and the apps. A new version of the web client can't be detected this way; such a client keeps the old version until the page is reloaded.
