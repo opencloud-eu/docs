@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.67.1](https://github.com/opencloud-eu/docs/releases/tag/3.67.1) - 2026-12-14
+## [3.67.1](https://github.com/opencloud-eu/docs/releases/tag/3.67.1) - 2026-12-16
 
 ### ❤️ Thanks to all contributors! ❤️
 
@@ -8,6 +8,8 @@
 
 ### 📦️ Build&Tools
 
+- Update docs [[#1453](https://github.com/opencloud-eu/docs/pull/1453)]
+- chore(deps-dev): bump @opencloud-eu/prettier-config from 8.3.0 to 9.0.0 [[#1451](https://github.com/opencloud-eu/docs/pull/1451)]
 - Update docs [[#1448](https://github.com/opencloud-eu/docs/pull/1448)]
 - Update docs [[#1444](https://github.com/opencloud-eu/docs/pull/1444)]
 
