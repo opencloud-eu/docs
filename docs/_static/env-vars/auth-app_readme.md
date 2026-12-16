@@ -16,6 +16,7 @@ PROXY_ENABLE_APP_AUTH=false      # mandatory, disables app authentication. In ca
 ## Table of Contents
 
 * [App Tokens](#app-tokens)
+* [Expiration](#expiration)
 * [Important Security Note](#important-security-note)
 * [Managing App Tokens](#managing-app-tokens)
   * [Via API](#via-api)
@@ -29,6 +30,18 @@ App Tokens are passwords specifically generated to be used by 3rd party applicat
 for authentication when accessing the OpenCloud API endpoints. To
 be able to use an app token, one must first create a token. There are different
 options of creating a token.
+
+## Expiration
+
+Every app token expires at the time given when it is created: the `expiry` of the
+API or the `--expiration` of the CLI, both counted from the time of the request.
+The expiration must be at least one second. An expired token can't be used for
+authentication anymore and is no longer listed. Expired tokens are removed from
+the storage automatically, so they don't need to be deleted by hand: with the
+default `jsoncs3` driver, the next time the tokens of their user are written,
+for example when the user creates or deletes a token; with the `json` driver,
+when the service starts and when their user creates a token. Until then, they
+stay in the storage but can't be used.
 
 ## Important Security Note
 
