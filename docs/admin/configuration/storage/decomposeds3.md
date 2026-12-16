@@ -49,7 +49,7 @@ The `DECOMPOSEDS3_*` variables used below are specific to [opencloud's docker-co
 
 ```yaml
 # Configure the S3 storage endpoint. Defaults to "http://minio:9000" for testing purposes.
-DECOMPOSEDS3_ENDPOINT=https//your-s3-endpoint.example.com
+DECOMPOSEDS3_ENDPOINT=https://your-s3-endpoint.example.com
 # S3 region. Defaults to "default".
 DECOMPOSEDS3_REGION=eu-central-1
 # S3 access key. Defaults to "opencloud"
