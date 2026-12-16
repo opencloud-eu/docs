@@ -165,6 +165,8 @@ events:
   num_consumers: 0
   username: ""
   password: ""
+  commit_max_retries: 3
+  commit_retry_backoff: 5s
 audit:
   enabled: false
   mode: best_effort
