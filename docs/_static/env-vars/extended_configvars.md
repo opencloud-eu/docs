@@ -16,5 +16,7 @@
 `OC_CONFIG_DIR` | string | "" | The default directory location for config files. See the General Info section in the documentation for more details on defaults. |
 `OC_GRPC_MAX_RECEIVED_MESSAGE_SIZE` | integer | "10240000" | Sets the maximum message size in bytes the GRPC client can receive. |
 `_registryAddressEnv` |  | "" |  |
+`_registryAddressEnv` |  | "" |  |
+`_registryEnv` |  | "" |  |
 `_registryPasswordEnv` |  | "" |  |
 `_registryUsernameEnv` |  | "" |  |
