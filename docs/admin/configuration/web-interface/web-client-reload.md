@@ -63,7 +63,7 @@ A browser that reloaded the page after the change already has the new state: it 
 
 ### Clients that miss an event
 
-Events sent while a client has no SSE connection are lost, for example while the proxy or the sse service restarts. When the connection is back, the client loads `config.json` again and catches up with changes of the options, the banner and the apps. A new version of the web client can't be detected this way; such a client keeps the old version until the page is reloaded.
+Events sent while a client has no SSE connection are lost, for example while the proxy or the sse service restarts. When the connection is back, and also right after it opened for the first time, the client loads `config.json` again and catches up with changes of the options, the banner and the apps. It also notices a new version of the web client this way and asks the user to reload.
 
 Clients without an SSE connection, such as visitors of public links, or all clients if SSE is disabled, don't get any events. They load `config.json` again when the window gets the focus, at most once a minute, and every five minutes while the page is visible. A logo change reaches them with the next page load.
 
@@ -203,7 +203,7 @@ The command uses the same calculation, so `opencloud web reload-clients` shows t
 
 - **Logo with the same file name:** browsers cache static files for `WEB_CACHE_TTL` (7 days by default). A new logo uploaded under the same file name may not be shown until the cache expires. Upload a new logo under a new file name.
 - **Logo with several web replicas:** the logo is written to the theme directory of the replica that received the upload. Use a shared volume for `WEB_ASSET_THEMES_PATH`, so that all replicas serve it.
-- **Missed events:** a client that misses a `page` event after an upgrade, for example because it was offline, keeps the old web client until the page is reloaded.
+- **Missed events:** a client that misses a `page` event, for example because it was offline, notices the change with its next check: after the connection is back, or, without SSE, when the window gets the focus. Until then it keeps the old web client.
 - **First start:** the first start with this feature only stores the fingerprint and sends nothing.
 
 ## Troubleshooting
