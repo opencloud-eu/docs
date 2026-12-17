@@ -121,6 +121,10 @@ export const toolbarExtensionPoint: ExtensionPoint<ActionExtension> = {
 - `defaultExtensionId` - the extension that is used when `multiple` is `false` and the user did not pick one.
 - `userPreference` - makes the extension point configurable by users, see below.
 
+The type parameter names the extension type that the extension point takes, so `extensionType` has to match it. For
+`customComponent`, it can also describe the component, see
+[describing the component](./extension-types/custom-component-extensions.md#describing-the-component).
+
 ### Registering an extension point
 
 Return your extension points from the app definition. The key takes a `Ref<ExtensionPoint[]>`, so use a `computed`:
@@ -160,6 +164,18 @@ the registry and respects the user preference:
   import { CustomComponentTarget } from '@opencloud-eu/web-pkg'
   import { componentExtensionPoint } from './extensionPoints'
 </script>
+```
+
+If the extension point [describes its component](./extension-types/custom-component-extensions.md#describing-the-component),
+the type check makes sure that you pass the props it requires as `componentProps`, and that your slots hand over the
+slot props it describes. Attributes and slots of the `CustomComponentTarget` are passed on to every rendered component:
+
+```html
+<custom-component-target
+  :extension-point="progressBarExtensionPoint"
+  :component-props="{ progress, active: true }"
+  class="my-progress-bar"
+/>
 ```
 
 For all other types, query the registry yourself and render the result the way your extension point needs it:
