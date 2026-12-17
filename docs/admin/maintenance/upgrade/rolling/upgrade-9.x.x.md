@@ -48,6 +48,7 @@ If you run the Production release 7.2.x, follow the [Upgrade 9.1.x](../productio
 
 - Review the [OpenCloud 9.0.0 release notes](https://github.com/opencloud-eu/opencloud/releases).
 - Read the [Breaking Changes](#breaking-changes) if you use custom settings in `opencloud.yaml`, custom thumbnail settings, custom email templates, web extensions, or an external reverse proxy.
+- If you set `OC_GRPC_CLIENT_TLS_MODE=insecure`, read [Upcoming Changes](#upcoming-changes).
 
 ## Upgrade from 8.x.x
 
@@ -300,6 +301,41 @@ After the upgrade, check your installed extensions and update them if required.
 ### Reverse Proxy
 
 If you use an external reverse proxy with custom routes, check after the upgrade that WebDAV, Office integration, and, if enabled, the `/yjs` WebSocket route are still forwarded correctly. For the required Nginx configuration, see [Proxy Config](../../../getting-started/container/docker-compose/docker-external-proxy.md#create-a-new-proxy-config).
+
+## Upcoming Changes
+
+### gRPC Client TLS Mode `insecure`
+
+`OC_GRPC_CLIENT_TLS_MODE` sets how the OpenCloud services connect to each other through gRPC. The mode `insecure` uses TLS, but does not verify the server certificate.
+
+Starting with OpenCloud 9.4.0, the services log a warning when the mode `insecure` is used without an explicit permission. A future release will refuse to start in this case.
+
+The warning is logged at the level `warn`. With the default log level `error`, it is not displayed. Check your configuration instead of the logs.
+
+If you set `OC_GRPC_CLIENT_TLS_MODE=insecure`, choose one of the following options:
+
+- **Recommended:** Use certificates that the services can verify, and set the mode to `on`. If the certificates are signed by your own certificate authority, set `OC_GRPC_CLIENT_TLS_CACERT` to the CA certificate:
+
+  ```env
+  OC_GRPC_CLIENT_TLS_MODE=on
+  OC_GRPC_CLIENT_TLS_CACERT=/etc/opencloud/certs/ca.pem
+  ```
+
+- If you need the mode `insecure` on purpose, for example in a development setup with the certificates that OpenCloud generates when `OC_GRPC_TLS_ENABLED=true` is set without `OC_GRPC_TLS_CERTIFICATE`, allow it explicitly:
+
+  ```env
+  OC_GRPC_CLIENT_TLS_INSECURE=true
+  ```
+
+  `OC_INSECURE=true` allows the mode as well. If both variables are set, `OC_GRPC_CLIENT_TLS_INSECURE` takes precedence.
+
+:::warning
+
+Do not use the mode `insecure` in production environments. Without certificate verification, the connections between the services are not protected against man-in-the-middle attacks.
+
+:::
+
+No action is required if you do not set `OC_GRPC_CLIENT_TLS_MODE`, or if you set it to `off` or `on`.
 
 ## Verify the Upgrade
 
