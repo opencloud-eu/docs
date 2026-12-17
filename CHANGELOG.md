@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.68.0](https://github.com/opencloud-eu/docs/releases/tag/3.68.0) - 2026-12-17
+
+### ❤️ Thanks to all contributors! ❤️
+
+@jnweiger, @openclouders
+
+### 👷 Admin Documentation
+
+- Correct S3 endpoint URL scheme to https:// instead of https// [[#1454](https://github.com/opencloud-eu/docs/pull/1454)]
+
+### 📦️ Build&Tools
+
+- Update docs [[#1453](https://github.com/opencloud-eu/docs/pull/1453)]
+- chore(deps-dev): bump @opencloud-eu/prettier-config from 8.3.0 to 9.0.0 [[#1451](https://github.com/opencloud-eu/docs/pull/1451)]
+- Update docs [[#1448](https://github.com/opencloud-eu/docs/pull/1448)]
+- Update docs [[#1444](https://github.com/opencloud-eu/docs/pull/1444)]
+
 ## [3.67.0](https://github.com/opencloud-eu/docs/releases/tag/3.67.0) - 2026-12-10
 
 ### ❤️ Thanks to all contributors! ❤️
