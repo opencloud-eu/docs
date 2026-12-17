@@ -1,10 +1,14 @@
 # Changelog
 
-## [3.67.1](https://github.com/opencloud-eu/docs/releases/tag/3.67.1) - 2026-12-16
+## [3.68.0](https://github.com/opencloud-eu/docs/releases/tag/3.68.0) - 2026-12-17
 
 ### ❤️ Thanks to all contributors! ❤️
 
-@openclouders
+@jnweiger, @openclouders
+
+### 👷 Admin Documentation
+
+- Correct S3 endpoint URL scheme to https:// instead of https// [[#1454](https://github.com/opencloud-eu/docs/pull/1454)]
 
 ### 📦️ Build&Tools
 
