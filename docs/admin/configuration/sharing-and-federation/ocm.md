@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 id: ocm
 title: Configure Open Cloud Mesh (OCM)
 description: Configure Open Cloud Mesh (OCM) for an OpenCloud instance.
