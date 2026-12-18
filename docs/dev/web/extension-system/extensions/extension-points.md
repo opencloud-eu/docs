@@ -167,8 +167,9 @@ the registry and respects the user preference:
 ```
 
 If the extension point [describes its component](./extension-types/custom-component-extensions.md#describing-the-component),
-the type check makes sure that you pass the props it requires as `componentProps`, and that your slots hand over the
-slot props it describes. Attributes and slots of the `CustomComponentTarget` are passed on to every rendered component:
+the type check makes sure that you pass the props it requires as `componentProps`, and it types the slot props that
+your slot content receives from the rendered component. Attributes and slots of the `CustomComponentTarget` are passed
+on to every rendered component:
 
 ```html
 <custom-component-target
