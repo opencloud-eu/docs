@@ -97,6 +97,27 @@ const extensions = computed<Extension[]>(() => {
 })
 ```
 
+### For a known extension point
+
+If you can import the extension point, write the extension with `defineExtension`. It takes `type` and
+`extensionPointIds` from the extension point, and the type check makes sure that the extension has the type the
+extension point takes:
+
+```typescript title="src/extensions.ts"
+import { defineExtension } from '@opencloud-eu/web-pkg'
+import { toolbarExtensionPoint } from './extensionPoints'
+
+const myExtension = defineExtension(toolbarExtensionPoint, {
+  id: 'com.github.my-org.my-app.my-action',
+  action: {
+    // See the action extension docs
+  }
+})
+```
+
+For a custom component, `defineExtension` also checks that the component fits the extension point, see the
+[custom component extension docs](./extension-types/custom-component-extensions.md#describing-the-component).
+
 ### At runtime
 
 You can also register extensions from any place that has access to the injection context, for example a component or a
