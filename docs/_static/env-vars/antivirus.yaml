@@ -18,6 +18,11 @@ events:
   username: ""
   password: ""
 workers: 10
+priority-enabled: true
+priority-max-outstanding-jobs: 10
+priority-large-file-size: 100MB
+high-priority-reserved-workers: 1
+queue-replicas: 1
 scanner:
   type: clamav
   clamav:

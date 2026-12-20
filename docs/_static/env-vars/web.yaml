@@ -115,6 +115,8 @@ web:
         shares:
           create: 0
           list: 0
+        avatars: 0
+        folderTree: 0
       defaultAppId: ""
       oxAppSuite:
         enabled: false
