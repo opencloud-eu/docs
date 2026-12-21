@@ -57,6 +57,8 @@
 |`WEB_OPTION_CONCURRENT_REQUESTS_SSE`| 1.0.0 |int|`Defines the maximum number of concurrent requests in SSE event handlers. Defaults to 4.`|`"0"`|
 |`WEB_OPTION_CONCURRENT_REQUESTS_SHARES_CREATE`| 1.0.0 |int|`Defines the maximum number of concurrent requests per sharing invite batch. Defaults to 4.`|`"0"`|
 |`WEB_OPTION_CONCURRENT_REQUESTS_SHARES_LIST`| 1.0.0 |int|`Defines the maximum number of concurrent requests when loading individual share information inside listings. Defaults to 2.`|`"0"`|
+|`WEB_OPTION_CONCURRENT_REQUESTS_AVATARS`| next |int|`Defines the maximum number of concurrent requests when loading user avatars. Defaults to 4.`|`"0"`|
+|`WEB_OPTION_CONCURRENT_REQUESTS_FOLDER_TREE`| next |int|`Defines the maximum number of concurrent requests when loading the folders of the folder trees in the sidebar. Defaults to 4.`|`"0"`|
 |`WEB_OPTION_DEFAULT_APP_ID`| 4.0.0 |string|`Defines the entrypoint for the web ui.`|`""`|
 |`WEB_OPTION_OX_APP_SUITE_ENABLED`| 7.3.0 |bool|`Enables the OX App Suite. Defaults to false.`|`"false"`|
 |`WEB_OPTION_OX_APP_SUITE_API_URL`| 7.3.0 |string|`The API URL for the OX App Suite. Defaults to an empty string.`|`""`|
