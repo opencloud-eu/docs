@@ -8,6 +8,8 @@
 
 ### 📦️ Build&Tools
 
+- chore(deps-dev): bump @types/react from 19.3.3 to 19.3.4 [[#1462](https://github.com/opencloud-eu/docs/pull/1462)]
+- chore(deps-dev): bump prettier from 3.10.2 to 3.10.3 [[#1461](https://github.com/opencloud-eu/docs/pull/1461)]
 - Update docs [[#1465](https://github.com/opencloud-eu/docs/pull/1465)]
 
 ## [3.68.0](https://github.com/opencloud-eu/docs/releases/tag/3.68.0) - 2026-12-17
