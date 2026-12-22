@@ -40,11 +40,11 @@
     "@docusaurus/types": "3.10.2",
     "@opencloud-eu/prettier-config": "^9.0.0",
     "@types/react": "^19.3.4",
-    "likec4": "1.61.1",
+    "likec4": "1.62.0",
     "markdownlint-cli2": "^0.24.2",
     "prettier": "^3.10.3",
     "raw-loader": "^4.0.2",
-    "typescript": "~7.0.2"
+    "typescript": "~7.1.2"
   },
   "browserslist": {
     "production": [
