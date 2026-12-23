@@ -1,5 +1,5 @@
 ---
-sidebar_position: 2
+sidebar_position: 3
 id: guest-feature
 title: Guest Feature
 description: Set up the Guest Feature in OpenCloud
