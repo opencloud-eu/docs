@@ -21,6 +21,7 @@ Consider using dedicated hardware for this service in case more resources are ne
   * [OpenSearch](#opensearch)
   * [Bringing an existing index over](#bringing-an-existing-index-over)
 * [Query language](#query-language)
+  * [Operators](#operators)
   * [KQL Extensions](#kql-extensions)
     * [Geo queries](#geo-queries)
   * [Quoting values](#quoting-values)
@@ -111,6 +112,25 @@ Not all parts are supported, the following list gives an overview of parts that 
 
 In [this ADR](https://github.com/owncloud/ocis/blob/docs/ocis/adr/0020-file-search-query-language.md) you can read why KQL was chosen.
 
+### Operators
+
+`NOT` binds tighter than `AND`, and `AND` binds tighter than `OR`, as the [KQL specification](https://learn.microsoft.com/en-us/openspecs/sharepoint_protocols/ms-kql/1f43c625-120a-4b0f-8971-fd499bb0e8a9) ranks them. Parentheses change that.
+
+| Query | Reads as |
+|---|---|
+| `tag:a AND tag:b OR tag:c` | `(tag:a AND tag:b) OR tag:c` |
+| `tag:a OR tag:b AND tag:c` | `tag:a OR (tag:b AND tag:c)` |
+| `tag:a OR NOT tag:b` | `tag:a OR (NOT tag:b)` |
+
+Restrictions without an operator between them all have to match, except for those on the same property, which are alternatives. An explicit `AND` or `OR` binds tighter than that.
+
+| Query | Reads as |
+|---|---|
+| `tag:a name:x` | `tag:a AND name:x` |
+| `tag:a tag:b name:x` | `(tag:a OR tag:b) AND name:x` |
+| `tag:a name:x tag:b` | `(tag:a OR tag:b) AND name:x` |
+| `tag:a tag:b AND name:x` | `tag:a AND tag:b AND name:x` |
+
 ### KQL Extensions
 
 OpenCloud extends KQL with predicates that are not part of Microsoft's
@@ -178,7 +198,7 @@ Matches are ordered by score, matches of the same score by their id. Pages are t
 
 How deep a search pages depends on the engine. Bleve has no limit. OpenSearch answers up to `index.max_result_window` matches of a space, 10000 by default, and rejects an offset and page size that reach beyond it as a bad request. The setting can be raised on the index, at the cost of memory per request on the OpenSearch nodes.
 
-The total and the aggregation buckets count a resource once per way it reaches the user. A file in a folder that was shared twice with the user, or in a project space the user is a member of and also received a share from, is counted once per share or space and listed as often.
+The total and the aggregation buckets count a resource once per way it reaches the user. A file in a folder that was shared twice with the user, or in a project space the user is a member of and also received a share from, is counted once per share or space and listed as often. A search with a `scope`, or with the `driveId` of a received share joined to the whole query with AND, looks at one place, so it counts and lists a resource once: the space for a member of it, otherwise the innermost share around the scope. Next to an `OR` or behind a `NOT`, the `driveId` of a received share stands for the files of that share and does not narrow the search to it.
 
 ## Content analysis / Extraction
 
