@@ -24,3 +24,6 @@ This section shows how to set the default language, provide additional web apps,
 
 - [Frontend update check](./frontend-update-check.md)  
   Disable the check in the web interface that verifies whether you are running the latest OpenCloud version.
+
+- [Updating web clients](./web-client-reload.md)  
+  How web clients pick up configuration changes, logo changes and upgrades, and how to size this for large deployments.
