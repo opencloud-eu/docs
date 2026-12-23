@@ -1,6 +1,6 @@
 # Changelog
 
-## [3.68.1](https://github.com/opencloud-eu/docs/releases/tag/3.68.1) - 2026-12-22
+## [3.68.1](https://github.com/opencloud-eu/docs/releases/tag/3.68.1) - 2026-12-23
 
 ### ❤️ Thanks to all contributors! ❤️
 
@@ -8,6 +8,7 @@
 
 ### 📦️ Build&Tools
 
+- Update docs [[#1467](https://github.com/opencloud-eu/docs/pull/1467)]
 - chore(deps-dev): bump likec4 from 1.61.1 to 1.62.0 [[#1464](https://github.com/opencloud-eu/docs/pull/1464)]
 - chore(deps-dev): bump typescript from 7.0.2 to 7.1.2 [[#1463](https://github.com/opencloud-eu/docs/pull/1463)]
 - chore(deps-dev): bump @types/react from 19.3.3 to 19.3.4 [[#1462](https://github.com/opencloud-eu/docs/pull/1462)]
