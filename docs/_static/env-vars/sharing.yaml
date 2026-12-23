@@ -19,6 +19,7 @@ reva:
     mode: ""
     cacert: ""
     insecure: false
+grpc_client_tls: null
 events:
   endpoint: 127.0.0.1:9233
   cluster: opencloud-cluster
