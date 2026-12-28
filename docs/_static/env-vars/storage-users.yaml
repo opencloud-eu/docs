@@ -100,6 +100,7 @@ drivers:
     secret_key: ""
     endpoint: ""
     bucket: ""
+    sse_c_key: ""
     put_object_disable_content_sha254: false
     put_object_disable_multipart: false
     put_object_send_content_md5: true
