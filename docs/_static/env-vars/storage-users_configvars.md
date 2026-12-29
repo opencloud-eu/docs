@@ -60,6 +60,7 @@
 |`STORAGE_USERS_DECOMPOSEDS3_SECRET_KEY`| 1.0.0 |string|`Secret key for the S3 bucket.`|`""`|
 |`STORAGE_USERS_DECOMPOSEDS3_ENDPOINT`| 1.0.0 |string|`Endpoint for the S3 bucket.`|`""`|
 |`STORAGE_USERS_DECOMPOSEDS3_BUCKET`| 1.0.0 |string|`Name of the S3 bucket.`|`""`|
+|`STORAGE_USERS_DECOMPOSEDS3_SSE_C_KEY`| next |string|`Optional base64-encoded 32-byte SSE-C encryption key for this S3 bucket. Requires HTTPS. If you enable SSE-C on a bucket that already contains data, OpenCloud cannot read existing objects until you migrate them. Retain this key to read existing objects; changing it does not re-encrypt them.`|`""`|
 |`STORAGE_USERS_DECOMPOSEDS3_PUT_OBJECT_DISABLE_CONTENT_SHA256`| 1.0.0 |bool|`Disable sending content sha256 when copying objects to S3.`|`"false"`|
 |`STORAGE_USERS_DECOMPOSEDS3_PUT_OBJECT_DISABLE_MULTIPART`| 1.0.0 |bool|`Disable multipart uploads when copying objects to S3.`|`"false"`|
 |`STORAGE_USERS_DECOMPOSEDS3_PUT_OBJECT_SEND_CONTENT_MD5`| 1.0.0 |bool|`Send a Content-MD5 header when copying objects to S3.`|`"true"`|
