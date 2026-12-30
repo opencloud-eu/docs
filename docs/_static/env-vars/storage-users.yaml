@@ -100,6 +100,7 @@ drivers:
     secret_key: ""
     endpoint: ""
     bucket: ""
+    sse_c_key: ""
     put_object_disable_content_sha254: false
     put_object_disable_multipart: false
     put_object_send_content_md5: true
@@ -115,6 +116,7 @@ drivers:
     lock_cycle_duration_factor: 30
     max_concurrency: 5
     async_uploads: true
+    max_quota: 0
     disable_versioning: false
     metadata_prefix: ""
   owncloudsql:
