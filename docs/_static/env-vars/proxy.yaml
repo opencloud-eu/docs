@@ -216,6 +216,7 @@ role_assignment:
   driver: default
   oidc_role_mapper:
     role_claim: roles
+    claim_value_regexp: false
     role_mapping:
     - role_name: admin
       claim_value: opencloudAdmin
@@ -282,3 +283,8 @@ audit:
   mode: best_effort
 guest_link_auth:
   cookie_name: __Host-oc_guest_session
+claim_space_management:
+  enabled: false
+  claim: ""
+  regexp: ""
+  mapping: []
