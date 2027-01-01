@@ -12,6 +12,7 @@ The proxy service is the only service communicating to the outside and needs the
 
 * [Authentication](#authentication)
   * [OIDC Access Token Audiences](#oidc-access-token-audiences)
+  * [OIDC Claim Settings](#oidc-claim-settings)
 * [Configuring Routes](#configuring-routes)
 * [Automatic User and Group Provisioning](#automatic-user-and-group-provisioning)
   * [Prequisites](#prequisites)
@@ -21,6 +22,10 @@ The proxy service is the only service communicating to the outside and needs the
     * [Impacts](#impacts)
 * [Automatic Quota Assignments](#automatic-quota-assignments)
 * [Automatic Role Assignments](#automatic-role-assignments)
+    * [Regular Expressions as Claim Values](#regular-expressions-as-claim-values)
+* [Claim Managed Spaces](#claim-managed-spaces)
+  * [How it Works](#how-it-works-1)
+  * [Impacts](#impacts-1)
 * [Recommendations for Production Deployments](#recommendations-for-production-deployments)
   * [Trusted Reverse Proxies](#trusted-reverse-proxies)
   * [Strict Transport Security](#strict-transport-security)
@@ -110,6 +115,40 @@ The disabled default is a compatibility decision. It does not relax the
 a resource server following that JWT access token profile must reject tokens
 whose audience does not identify the resource server.
 
+### OIDC Claim Settings
+
+The settings that select a value from the claims of the OIDC token are JMESPath
+expressions: `PROXY_USER_OIDC_CLAIM`, `PROXY_TENANT_OIDC_CLAIM`,
+`PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM`, `PROXY_CLAIM_MANAGED_SPACES_CLAIMNAME` and the
+`PROXY_AUTOPROVISION_CLAIM_*` settings.
+
+* Simple claim names such as `roles` or `preferred_username` work as they are.
+* Use dots for nested claims, e.g. `realm_access.roles`.
+* Quote claim names with other characters than letters, digits and underscores, e.g.
+  `resource_access."opencloud-web".roles`, `"cognito:groups"` or `"sub.roles"`.
+* Expressions can select values that a path cannot reach, e.g. the roles of the tenant
+  from the organization claim of Keycloak:
+  `items(organization)[?[0] == $.tenant] | [0][1].resource_access."opencloud-api".roles`
+
+A claim whose name equals the whole setting is found first, as in earlier releases. For
+example, `identity.username` selects a claim named `identity.username` if the token has
+one, and the claim `username` nested in `identity` otherwise.
+
+Settings in the claim path syntax of earlier releases keep working. If a setting is no
+valid JMESPath or contains arithmetic, the proxy reads it as claim names separated by
+dots, with `\.` for a dot within a name. JMESPath reads an unquoted hyphen as a
+subtraction, so this also covers paths like `resource_access.opencloud-web.roles`. The
+proxy then logs a warning at startup with the equivalent JMESPath expression, here
+`"resource_access"."opencloud-web"."roles"`. This syntax is deprecated and will be
+removed in a future release, replace such settings with the expression from the warning.
+
+The proxy refuses to start if a required claim setting is empty.
+
+The proxy uses the [JMESPath Community Go implementation](https://github.com/jmespath-community/go-jmespath).
+The [JMESPath Community specification](https://jmespath.site/specification/latest/)
+includes features such as `$` for the root JSON object. Expressions using these
+features may not work in tools that follow the original JMESPath specification.
+
 ## Configuring Routes
 
 The proxy handles routing to all endpoints that OpenCloud offers. The currently availabe default routes can be found [in the code](https://github.com/opencloud-eu/opencloud/blob/main/services/proxy/pkg/config/defaults/defaultconfig.go). Changing or adding routes can be necessary when writing own OpenCloud extensions.
@@ -172,26 +211,28 @@ A number of prerequisites must be met for automatic user provisioning to work:
 To enable automatic user provisioning, the following environment variables must
 be set for the proxy service:
 
+The `PROXY_AUTOPROVISION_CLAIM_*` settings are JMESPath expressions evaluated
+against the OIDC claims, see [OIDC Claim Settings](#oidc-claim-settings).
+
 * `PROXY_AUTOPROVISION_ACCOUNTS`\
 Set to `true` to enable automatic user provisioning.
 * `PROXY_AUTOPROVISION_CLAIM_USERNAME`\
-The name of an OIDC claim whose value should be used as the username for the
-autoprovsioned user in OpenCloud. Defaults to `preferred_username`.
+An expression that returns the OpenCloud username as a string. Defaults to `preferred_username`.
 Can also be set to e.g. `sub` to guarantee a unique and stable username.
 * `PROXY_AUTOPROVISION_CLAIM_EMAIL`\
-The name of an OIDC claim whose value should be used for the `mail` attribute
-of the autoprovisioned user in OpenCloud. Defaults to `email`.
+An expression that returns the optional email address as a string. Defaults to `email`.
 * `PROXY_AUTOPROVISION_CLAIM_DISPLAYNAME`\
-The name of an OIDC claim whose value should be used for the `displayname`
-attribute of the autoprovisioned user in OpenCloud. Defaults to `name`.
+An expression that returns the display name as a string. Defaults to `name`.
 * `PROXY_AUTOPROVISION_CLAIM_GROUPS`\
-The name of an OIDC claim whose value should be used to maintain a user's group
-membership. The claim value should contain a list of group names the user should
-be a member of. Defaults to `groups`.
+An expression that returns an array of group names, for example `organization.groups[].name`.
+Defaults to `groups`.
 * `PROXY_USER_OIDC_CLAIM`\
-When resolving and authenticated OIDC user, the value of this claims is used to
-lookup the user in the users service. For auto provisioning setups this usually is the
-same claims as set via `PROXY_AUTOPROVISION_CLAIM_USERNAME`.
+When resolving an authenticated OIDC user, this JMESPath expression is evaluated
+against the token claims to extract the user identifier used to look up the user
+in the users service, see [OIDC Claim Settings](#oidc-claim-settings). Simple claim
+names such as `sub`, `email` or `preferred_username` work as-is. The same expression
+is used to identify the user during back-channel logout. For autoprovisioning,
+this is usually the same expression as `PROXY_AUTOPROVISION_CLAIM_USERNAME`.
 * `PROXY_USER_CS3_CLAIM`\
 This is the name of the user attribute in OpenCloud that is used to lookup the user by the
 value of the `PROXY_USER_OIDC_CLAIM`. For auto provisioning setups this usually
@@ -216,10 +257,12 @@ Unless the claim configured via `PROXY_AUTOPROVISION_CLAIM_EMAIL` is the same
 as the one set via `PROXY_USER_OIDC_CLAIM` the proxy will also check if the
 email address has changed and update that as well.
 
-Next, the proxy will check if the user is a member of the groups configured in
-`PROXY_AUTOPROVISION_CLAIM_GROUPS`. It will add the user to the groups listed
-via the OIDC claim that holds the groups defined in the envvar and removes it from
-all other groups that he is currently a member of.
+Next, the proxy syncs group memberships with the group names returned by
+`PROXY_AUTOPROVISION_CLAIM_GROUPS`. It adds the user to groups in the result and
+removes the user from all other groups. It ignores non-string array elements.
+A missing claim or a result that is not an array is treated as an empty group
+list, removing existing memberships. If evaluating the expression returns an
+error, group sync stops before modifying memberships.
 Groups that do not exist in the external IDP yet will be created. Note: This can be a
 somewhat costly operation, especially if the user is a member of a large number of
 groups. If the group memberships of a user are changed in the IDP after the
@@ -277,10 +320,14 @@ get the role 'user' assigned. (This is also the default behavior if `PROXY_ROLE_
 is unset.
 
 When `PROXY_ROLE_ASSIGNMENT_DRIVER` is set to `oidc` the role assignment for a user will happen
-based on the values of an OpenID Connect Claim of that user. The name of the OpenID Connect Claim to
-be used for the role assignment can be configured via the `PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM`
-environment variable. It is also possible to define a mapping of claim values to role names defined
-in OpenCloud via a `yaml` configuration. See the following `proxy.yaml` snippet for an example.
+based on the values of an OIDC claim of that user. The claim to use is configured via
+`PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM`, which accepts a JMESPath expression evaluated against
+the token claims, see [OIDC Claim Settings](#oidc-claim-settings). For example,
+`realm_access.roles` reads the realm roles of Keycloak and `resource_access."opencloud-web".roles`
+the roles of the client `opencloud-web`. The claim value may
+be a single string or an array of strings. It is also possible to define a mapping of
+claim values to role names defined in OpenCloud via a `yaml` configuration. See the
+following `proxy.yaml` snippet for an example.
 
 ```yaml
 role_assignment:
@@ -314,6 +361,30 @@ appears before `user` in the above sample configuration).
 If a user's claim values don't match any of the configured role mappings an error will be logged and
 the user will not be able to login.
 
+#### Regular Expressions as Claim Values
+
+By default, a `claim_value` must be equal to a value of the claim. To map several claim values to one role, set
+`PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM_VALUE_REGEXP` (or `claim_value_regexp` in the configuration file) to `true`. Every
+`claim_value` is then a regular expression that must match the whole value of the claim, so `^` and `$` aren't needed.
+Characters with a special meaning, like the `.` in `admin.prod`, must be escaped to match literally. The proxy doesn't
+start if one of the expressions is invalid.
+
+```yaml
+role_assignment:
+    driver: oidc
+    oidc_role_mapper:
+        role_claim: opencloudRoles
+        claim_value_regexp: true
+        role_mapping:
+            - role_name: admin
+              claim_value: staff-admin
+            - role_name: user
+              claim_value: staff-.*
+```
+
+The first matching mapping wins here too: put specific values first and broad patterns last. If `staff-.*` came first
+in this example, users with the value `staff-admin` would get the role `user`.
+
 The default `role_claim` (or `PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM`) is `roles`. The default `role_mapping` is:
 
 ```yaml
@@ -326,6 +397,56 @@ The default `role_claim` (or `PROXY_ROLE_ASSIGNMENT_OIDC_CLAIM`) is `roles`. The
 - role_name: user-light
   claim_value: opencloudcloudGuest
 ```
+
+## Claim Managed Spaces
+
+The proxy can manage the members of project spaces through an OpenID Connect claim, for example when the identity provider already knows which users belong to which space.
+
+To enable it, set `OC_CLAIM_MANAGED_SPACES_ENABLED` to `true`. The `frontend` service reads the same variable and then tells clients like the web UI that space memberships are managed by the server, so that they block adding and removing members.
+
+The following settings say how to read the claim:
+
+- `PROXY_CLAIM_MANAGED_SPACES_CLAIMNAME`: the claim, as a JMESPath expression, see [OIDC Claim Settings](#oidc-claim-settings). Its value must be an array of strings or a single string.
+- `PROXY_CLAIM_MANAGED_SPACES_REGEXP`: a regular expression with exactly two capture groups. The first one extracts the space ID, the second one the role. The space ID is the part of the drive ID after the `$`. Values that don't match are ignored.
+- `PROXY_CLAIM_MANAGED_SPACES_MAPPING`: an optional mapping of the role names in the claim to OpenCloud space roles, for example `read:spaceviewer,write:spaceeditor,admin:manager`. Without a mapping, the claim must contain OpenCloud space roles, values with another role are ignored. With a mapping, values with a role that isn't in the mapping are ignored.
+
+The OpenCloud space roles are `spaceviewer`, `spaceviewer-with-versions`, `spaceeditor`, `spaceeditor-without-versions`, `spaceeditor-without-trashbin`, `spaceeditor-without-versions-without-trashbin` and `manager`.
+
+The proxy checks these settings at startup and doesn't start if they are invalid. Claim managed spaces don't support multi-tenancy: the proxy doesn't start if `OC_MULTI_TENANT_ENABLED` is set as well. See the following `proxy.yaml` snippet for an example:
+
+```yaml
+claim_space_management:
+  enabled: true
+  claim: entitlements
+  regexp: "^urn:example:spaces:([a-z0-9-]+):([a-z]+)$"
+  mapping:
+    - read:spaceviewer
+    - write:spaceeditor
+    - admin:manager
+```
+
+### How it Works
+
+When a user who signed in with OpenID Connect sends a request, the proxy compares the user's memberships in all project spaces with the claim, using the service account. It
+
+- adds the user to each space that the claim names, with the role from the claim,
+- changes the role of the user in a space if it differs from the claim, and
+- removes the user from each project space that the claim doesn't name.
+
+If the claim names a space more than once, the role with the most permissions is used, whatever the order of the values. Between roles with equally many permissions, the one whose name comes last in the alphabet is used. A missing claim counts as empty, so the user is removed from all project spaces and the proxy logs a warning. Make sure that the identity provider adds the claim to the tokens of all clients. If the claim is neither an array nor a string, or if evaluating the expression fails, the memberships don't change.
+
+The result is kept for 5 minutes per user. A change of the claim takes effect with the next request of the user. A change of a membership made in another way is reverted within 5 minutes, with the next request of the user. If a request to the gateway fails, the next request of the user tries again.
+
+Requests without OpenID Connect claims don't change memberships: signed URLs, app tokens and public links. Requests with basic authentication (`PROXY_ENABLE_BASIC_AUTH`) don't change memberships either.
+
+### Impacts
+
+When enabled, the claim is the only source of the user memberships of project spaces:
+
+- Users who were added to a project space in another way lose their membership unless the claim names the space. This includes memberships that existed before the feature was enabled.
+- A user who creates a project space becomes its manager, but loses that membership within 5 minutes unless the claim names the new space. This also applies to the last manager, so the space can end up without one. To keep the membership, add the new space to the claim in the identity provider.
+- Group memberships of project spaces aren't changed.
+- Memberships of a user only change when that user sends a request. A user who no longer signs in keeps the memberships they had.
 
 ## Recommendations for Production Deployments
 
